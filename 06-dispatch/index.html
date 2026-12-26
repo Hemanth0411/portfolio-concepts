@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — DISPATCH Zine (Concept 06)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="mast__left mono">ISSUE 06 · HYDERABAD · 17.385° N</div>
+    <a class="mast__logo" href="#top">DISPATCH</a>
+    <div class="mast__right mono">
+      <a href="../index.html" class="mast__pill">← All 6</a>
+      <button type="button" class="mast__pill mast__pill--ink" id="cv-open">Plain CV</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ COVER POSTER + LIVE RADIO TUNER ============ -->
+    <section class="cover" id="cover">
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <text font-family="Space Mono" font-size="9.5" font-weight="700" fill="currentColor" letter-spacing="2.2">
+            <textPath href="#circ">NO FAKE METRICS · NO RAW $ · 100% VERIFIED · </textPath>
+          </text>
+        </svg>
+        <span class="stamp__core mono">HRA</span>
+      </div>
+
+      <p class="cover__kicker mono">BACKEND &amp; AI ENGINEER · ZERO CORPORATE FLUFF EDITION</p>
+      <h1 class="cover__name">Hemanth<br>Reddy <em>Annem.</em></h1>
+
+      <div class="tuner-grid">
+        <div class="tuner">
+          <div class="tuner__head mono">
+            <span>TUNE THE SIGNAL</span>
+            <b id="freq-label">FM 860 · SCALE</b>
+          </div>
+          <canvas id="wave" width="520" height="84" aria-hidden="true"></canvas>
+          <input type="range" id="dial" min="0" max="4" step="1" value="0" aria-label="Tune portfolio frequency">
+          <div class="tuner__marks mono" id="dial-marks"></div>
+        </div>
+
+        <div class="signal-card" id="signal-card">
+          <span class="mono badge" id="sig-tag">CHRYS · DEV/STAGE</span>
+          <h2 id="sig-head">860 GB raw. 7.2B rows in one partition.</h2>
+          <p id="sig-body">Built from scratch as sole backend &amp; infra engineer. Fixed the skew and 2-second S3 burst failures that small runs never reveal.</p>
+          <span class="mono sig-foot" id="sig-foot">Drag the dial left to change stations →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KINETIC TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track mono">
+        <span>860 GB RAW BENCHMARK</span><span>★</span>
+        <span>7.2B ROWS · ONE PARTITION</span><span>★</span>
+        <span>1,221 / 1,222 BACKEND COMMITS</span><span>★</span>
+        <span>4 WEB INTERVIEW REGIONS</span><span>★</span>
+        <span>1,000+ US PHONE SCREENS / DAY</span><span>★</span>
+        <span>140 / 141 COST DASHBOARD COMMITS</span><span>★</span>
+        <span>BS CS (4-YR) · HYDERABAD</span><span>★</span>
+        <span>860 GB RAW BENCHMARK</span><span>★</span>
+        <span>7.2B ROWS · ONE PARTITION</span><span>★</span>
+        <span>1,221 / 1,222 BACKEND COMMITS</span><span>★</span>
+        <span>4 WEB INTERVIEW REGIONS</span><span>★</span>
+        <span>1,000+ US PHONE SCREENS / DAY</span><span>★</span>
+        <span>140 / 141 COST DASHBOARD COMMITS</span><span>★</span>
+        <span>BS CS (4-YR) · HYDERABAD</span><span>★</span>
+      </div>
+    </div>
+
+    <!-- ============ FLICKABLE STORY STICKER DECK ============ -->
+    <section class="band band--deck">
+      <div class="band__inner deck-layout">
+        <div>
+          <p class="kicker mono">01 / CAUGHT IN THE ACT</p>
+          <h2 class="h2">Five real stories.<br><em>Flick the deck.</em></h2>
+          <p class="lead">Real engineering beats polished bullet points. Click the card or the button to flip through verified incidents and fixes.</p>
+          <div class="deck-ctrls">
+            <button type="button" class="z-btn z-btn--ink" id="deck-next">Next card →</button>
+            <span class="mono muted" id="deck-count">1 / 5</span>
+          </div>
+        </div>
+        <div class="deck-stage" id="deck-stage"></div>
+      </div>
+    </section>
+
+    <!-- ============ HONEST SCOREBOARD ============ -->
+    <section class="band band--board">
+      <div class="band__inner">
+        <p class="kicker mono">02 / THE HONEST SCOREBOARD</p>
+        <h2 class="h2">What went right.<br><em>What bit me first.</em></h2>
+        <div class="board">
+          <div class="board__col board__col--win">
+            <h3 class="mono">✓ STUFF THAT HELD</h3>
+            <ul id="wins-list"></ul>
+          </div>
+          <div class="board__col board__col--miss">
+            <h3 class="mono">× MISTAKES I PUBLISHED</h3>
+            <ul id="miss-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESSAY COVER POSTERS ============ -->
+    <section class="band band--essays">
+      <div class="band__inner">
+        <p class="kicker mono">03 / READ WHILE HOT</p>
+        <h2 class="h2">Three honest essays.<br><em>Tap any cover to read.</em></h2>
+        <div class="posters" id="posters"></div>
+      </div>
+    </section>
+
+    <!-- ============ HACKATHON PHOTO POSTER ============ -->
+    <section class="band band--photo">
+      <div class="band__inner photo-split">
+        <figure class="zine-photo">
+          <img src="../shared/hackathon.jpg" alt="Crackathon organising team, December 2024" loading="lazy">
+          <figcaption class="mono">CRACKATHON · DEC 2024 · 200+ STUDENTS · 24 HRS</figcaption>
+        </figure>
+        <div>
+          <p class="kicker mono">04 / OFFLINE PROOF</p>
+          <h2 class="h2">Ran my college's<br><em>first 24-hour hackathon.</em></h2>
+          <p class="lead">Managed submissions, wifi, teachers, class heads, and stage announcements for 200+ participants. Learned that a plan is judged by what happens when something breaks.</p>
+          <p class="lead" style="margin-top:12px">Also co-founded <strong>Codexp Club</strong> (Technical Head) and ran Skillverse demo day.</p>
+          <div class="deck-ctrls">
+            <a class="z-btn" href="https://www.instagram.com/p/DD_jSY4yi5K/" target="_blank" rel="noopener">Event photos ↗</a>
+            <a class="z-btn" href="https://www.instagram.com/p/DFa4VLhTDOy/" target="_blank" rel="noopener">Skillverse ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT POSTER ============ -->
+    <footer class="poster-foot" id="contact">
+      <p class="kicker mono" style="color:#f6e13b">05 / BACK PAGE · OPEN FOR ROLES</p>
+      <h2 class="foot-big">Need an engineer<br>who reads the logs <em>first?</em></h2>
+      <div class="foot-mail-row">
+        <a class="foot-mail" href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com</a>
+        <button type="button" class="copy-stamp mono" id="copy-btn">COPY</button>
+      </div>
+      <div class="foot-links mono">
+        <a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" class="foot-text-btn" id="cv-open-2">Plain CV view</button>
+        <a href="../index.html">← All 6 concepts</a>
+      </div>
+      <p class="mono foot-tiny">© 2026 Hemanth Reddy Annem · Made in Hyderabad, where it never snows · No internal names, client names, or raw billing $.</p>
+    </footer>
+  </main>
+
+  <!-- Essay Zine Reader -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="z-drawer" id="essay-z" role="dialog" aria-modal="true" hidden>
+    <div class="z-drawer__bar mono">
+      <span id="ez-meta"></span>
+      <div>
+        <a id="ez-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" id="ez-close">CLOSE ×</button>
+      </div>
+    </div>
+    <div class="z-drawer__body">
+      <h2 id="ez-title"></h2>
+      <div id="ez-prose"></div>
+    </div>
+  </aside>
+
+  <!-- Plain CV Drawer -->
+  <aside class="z-drawer" id="cv-z" role="dialog" aria-modal="true" hidden>
+    <div class="z-drawer__bar mono">
+      <span>PLAIN CV · VERIFIED RECORD</span>
+      <button type="button" id="cv-close">CLOSE ×</button>
+    </div>
+    <div class="z-drawer__body" id="cv-body"></div>
+  </aside>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

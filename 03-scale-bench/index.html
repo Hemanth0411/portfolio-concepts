@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — Scale Bench (Concept 03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="bar__inner">
+      <a href="#top" class="brand">
+        <span class="led led--sage" aria-hidden="true"></span>
+        <span>Hemanth Reddy Annem</span>
+        <span class="brand__tag mono">BENCH-03</span>
+      </a>
+      <nav class="bar__nav" aria-label="Primary">
+        <a href="#exhibits">Exhibits</a>
+        <a href="#loop">Debug Loop</a>
+        <a href="#experience">Record</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="bar__right">
+        <a href="../index.html" class="pill-btn mono">← All 3</a>
+        <button type="button" class="kbd-btn mono" id="cmd-open" aria-label="Open command bar">
+          <span>Jump</span> <kbd>⌘K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow mono"><span class="led led--amber" aria-hidden="true"></span> Backend &amp; AI Engineer · Hyderabad · Dev/Stage Bench</p>
+        <h1 class="hero__title">Built from scratch.<br><span>Debugged until it holds.</span></h1>
+        <p class="hero__lede">
+          I own AWS systems end to end — Terraform, Spark/Athena pipelines, custom DAG orchestration, APIs, and applied AI. Small samples hide the failures that matter. This bench walks through the ones I measured, broke, and fixed.
+        </p>
+        <div class="hero__btns">
+          <a href="#exhibits" class="btn btn--amber">Run the exhibits ↓</a>
+          <button type="button" class="btn btn--ghost" id="copy-email-hero">Copy email</button>
+        </div>
+      </div>
+
+      <div class="chassis hero__panel">
+        <div class="chassis__head mono">
+          <span>INSTRUMENT · SUMMARY READOUT</span>
+          <span class="sage">● VERIFIED</span>
+        </div>
+        <div class="gauges" id="gauges"></div>
+        <div class="chassis__foot mono">
+          <span>No internal product names, client names, or raw billing $.</span>
+          <span>17.385° N · 78.486° E</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXHIBITS ============ -->
+    <section id="exhibits" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">EXHIBITS 01 — 04 / Scale &amp; Failure Behaviour</p>
+          <h2 class="sec-title">Interactive models of real incidents.</h2>
+        </div>
+        <p class="sec-note mono">Conceptual shapes &amp; verified ratios — not live AWS telemetry.</p>
+      </div>
+
+      <!-- Exhibit 01: S3 503 SlowDown Burst Simulator -->
+      <article class="chassis exhibit">
+        <div class="chassis__head mono">
+          <span>EXHIBIT 01 · S3 503 SLOWDOWN INCIDENT</span>
+          <span id="s3-led" class="status-pill status-pill--sage">OK · WITHIN LIMIT</span>
+        </div>
+        <div class="exhibit__grid">
+          <div class="exhibit__info">
+            <h3>Why scaling up triggered throttling.</h3>
+            <p>Nothing set output partition count, so a tiny quarantine write inherited a shuffle-sizing parameter. Tiny ~10 KB parquet files finished in ~2 seconds on a bigger cluster — spiking commit burst rate (<em>task slots ÷ task duration</em>) into <code>503 SlowDown</code>.</p>
+            <div class="controls-box">
+              <div class="ctrl-row">
+                <label class="mono" for="s3-slots">Cluster task slots <b id="s3-slots-val" class="amber">240</b></label>
+                <input type="range" id="s3-slots" min="20" max="400" step="20" value="240">
+              </div>
+              <div class="ctrl-row">
+                <span class="mono muted">Output write sizing</span>
+                <div class="rocker" role="group" aria-label="Write sizing mode">
+                  <button type="button" data-s3-mode="inherited" aria-pressed="true">Inherited shuffle (tiny)</button>
+                  <button type="button" data-s3-mode="coalesced" aria-pressed="false">Explicit sizing (coalesced)</button>
+                </div>
+              </div>
+            </div>
+            <p class="micro mono">Insight: a retry without changing a variable is just a second bill. Added a 0.3 s structural source test to catch unsized writes.</p>
+          </div>
+          <div class="scope">
+            <div class="scope__head mono">
+              <span>COMMIT BURST MONITOR (CONCEPTUAL)</span>
+              <span id="s3-rate-readout">rate: —</span>
+            </div>
+            <div class="bars" id="s3-bars" aria-hidden="true"></div>
+            <div class="scope__foot mono" id="s3-verdict"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Exhibit 02 + 03 row -->
+      <div class="exhibit-pair">
+        <!-- Exhibit 02: 800 DPU vs 120 DPU -->
+        <article class="chassis exhibit">
+          <div class="chassis__head mono">
+            <span>EXHIBIT 02 · CLUSTER SIZING</span>
+            <span class="sage">MEASURED RATIO</span>
+          </div>
+          <h3>Scaling up was cheaper.</h3>
+          <p class="ex-p">On identical work, the instinct to cut workers backfired. Compare the verified ratio between the two runs (no raw billing amounts shown).</p>
+          <div class="rocker rocker--full" role="group" aria-label="Select DPU configuration">
+            <button type="button" data-dpu="120" aria-pressed="false">120 DPU run</button>
+            <button type="button" data-dpu="800" aria-pressed="true">800 DPU run</button>
+          </div>
+          <div class="meter-group" id="dpu-meters"></div>
+          <p class="micro mono" id="dpu-note"></p>
+        </article>
+
+        <!-- Exhibit 03: Sparse-Series Anomaly Detector -->
+        <article class="chassis exhibit">
+          <div class="chassis__head mono">
+            <span>EXHIBIT 03 · ANOMALY DETECTOR</span>
+            <span id="anom-led" class="status-pill status-pill--vermilion">STEP DETECTED</span>
+          </div>
+          <h3>Why empty days hid a real jump.</h3>
+          <p class="ex-p">Services that only bill on some days pulled a naive rolling median down to zero. Toggle scoring mode on this relative-unit series modeled on the real Glue jump.</p>
+          <div class="rocker rocker--full" role="group" aria-label="Rolling median mode">
+            <button type="button" data-anom="all" aria-pressed="false">All calendar days</button>
+            <button type="button" data-anom="active" aria-pressed="true">Active days only</button>
+          </div>
+          <div class="scope scope--compact">
+            <svg id="anom-svg" viewBox="0 0 380 140" aria-label="Sparse-series rolling median plot"></svg>
+          </div>
+          <p class="micro mono" id="anom-note"></p>
+        </article>
+      </div>
+
+      <!-- Exhibit 04: Voice + Access Summary -->
+      <div class="exhibit-pair">
+        <article class="chassis exhibit exhibit--slim">
+          <div class="chassis__head mono">
+            <span>EXHIBIT 04A · ETEAM VOICE SYSTEMS</span>
+            <span class="sage">LIVE · TWO SYSTEMS</span>
+          </div>
+          <div class="split-stats">
+            <div>
+              <span class="mono muted tiny">WEB INTERVIEW (ELEVENLABS)</span>
+              <strong class="big-num">30–200+<span>/mo</span></strong>
+              <p class="ex-p">4 regions (US, India, APAC, EMEA). Async recovery + local caching cut 3rd-party API calls by <b>~30%</b>.</p>
+            </div>
+            <div>
+              <span class="mono muted tiny">PHONE SCREENER (TELNYX)</span>
+              <strong class="big-num">1,000+<span>/day</span></strong>
+              <p class="ex-p">US only. Built report pipeline and other parts; enabled ending a 3rd-party screening contract.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="chassis exhibit exhibit--slim">
+          <div class="chassis__head mono">
+            <span>EXHIBIT 04B · ACCESS &amp; COST BUILDS</span>
+            <span class="amber">DEMO / DEV</span>
+          </div>
+          <div class="split-stats">
+            <div>
+              <span class="mono muted tiny">AWS ACCESS AUTOMATION</span>
+              <strong class="big-num">~6.5<span>hrs</span></strong>
+              <p class="ex-p">Solo build. Policy as DynamoDB rows + Bedrock reviewer draft. Deployed &amp; demoed; pending formal review.</p>
+            </div>
+            <div>
+              <span class="mono muted tiny">MULTI-ACCOUNT COST DASHBOARD</span>
+              <strong class="big-num">140<span>/141</span></strong>
+              <p class="ex-p">Commits mine. SQL-scoped grants, assume-role default, ARN-only secrets. AWS live; Azure adapter not connected.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 5-STEP DEBUG LOOP ============ -->
+    <section id="loop" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">PROCEDURE / Before Asking AI</p>
+          <h2 class="sec-title">Five detents before opening a prompt.</h2>
+        </div>
+      </div>
+      <div class="chassis detent-wrap">
+        <div class="detent-tabs" id="detent-tabs" role="tablist" aria-label="Debugging steps"></div>
+        <div class="detent-body" id="detent-body" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">CAREER LOG / Roles &amp; Scope</p>
+          <h2 class="sec-title">Where the engineering happened.</h2>
+        </div>
+      </div>
+      <div id="exp-list" class="exp-list"></div>
+      <div class="exhibit-pair" style="margin-top:16px">
+        <div class="chassis exhibit--slim">
+          <div class="chassis__head mono"><span>PUBLIC CODE</span><span>GITHUB</span></div>
+          <div id="side-projects" class="side-stack"></div>
+        </div>
+        <div class="chassis exhibit--slim">
+          <div class="chassis__head mono"><span>TOOLKIT</span><span>STACK</span></div>
+          <div id="toolkit" class="kit-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WRITING ============ -->
+    <section id="writing" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">FIELD REPORTS / Honest Writing</p>
+          <h2 class="sec-title">Lessons written plainly.</h2>
+        </div>
+      </div>
+      <div id="articles" class="art-grid"></div>
+      <div class="ways-grid" id="ways"></div>
+    </section>
+
+    <!-- ============ COMMUNITY ============ -->
+    <section class="section">
+      <div class="chassis community">
+        <figure class="community__img">
+          <img src="../shared/hackathon.jpg" alt="Crackathon organising team, December 2024" loading="lazy">
+        </figure>
+        <div class="community__copy" id="community"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <footer id="contact" class="footer chassis">
+      <div>
+        <p class="eyebrow mono"><span class="led led--sage" aria-hidden="true"></span> OPEN CHANNEL · HYDERABAD</p>
+        <h2 class="footer__title">Let's build systems<br><span class="amber">that earn their keep.</span></h2>
+        <p class="muted">Open to backend, cloud infrastructure, and applied AI roles.</p>
+      </div>
+      <div class="footer__actions">
+        <a href="mailto:hemanthreddyannem@gmail.com" class="btn btn--amber">hemanthreddyannem@gmail.com ↗</a>
+        <div class="footer__links mono">
+          <a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="../index.html">← All 3 concepts</a>
+        </div>
+        <p class="micro mono">Tip: press <kbd>⌘K</kbd> or <kbd>/</kbd> anywhere to jump.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Command Palette -->
+  <div class="cmd-bg" id="cmd-bg" hidden></div>
+  <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <input type="text" id="cmd-input" placeholder="Jump to section, copy email, or switch concept…" autocomplete="off">
+    <ul id="cmd-list" class="cmd-list"></ul>
+    <div class="cmd-foot mono"><span>↑↓ / Enter to run</span><span>ESC to close</span></div>
+  </div>
+
+  <!-- Essay Reader Modal -->
+  <div class="cmd-bg" id="read-bg" hidden></div>
+  <div class="reader" id="read" role="dialog" aria-modal="true" aria-labelledby="read-title" hidden>
+    <div class="reader__head mono">
+      <span id="read-meta"></span>
+      <div>
+        <a id="read-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" id="read-close">Close</button>
+      </div>
+    </div>
+    <div class="reader__body">
+      <h2 id="read-title"></h2>
+      <div id="read-text"></div>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast" hidden>Copied email to clipboard</div>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

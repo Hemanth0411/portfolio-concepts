@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — Field Ledger (Concept 01)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">§</span>
+        <span>Hemanth Reddy Annem</span>
+        <span class="brand__sub">Field Ledger</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#ledger">Evidence</a>
+        <a href="#experience">Record</a>
+        <a href="#writing">Writing</a>
+        <a href="#principles">Habits</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="back-pill" href="../index.html" title="Back to all 3 concepts">← All 3</a>
+        <div class="mode-switch" role="group" aria-label="Display format">
+          <button type="button" data-view="prose" aria-pressed="true">Prose</button>
+          <button type="button" data-view="yaml" aria-pressed="false">YAML</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero spread">
+      <div class="col-main">
+        <p class="eyebrow">Pramāṇa · Engineering Monograph · Hyderabad, India</p>
+        <h1 class="hero__title">
+          Systems built from scratch, <em>with the evidence kept in the margin.</em>
+        </h1>
+        <p class="hero__lede">
+          I'm Hemanth Reddy Annem — a backend and AI engineer owning systems end to end on AWS: design, Terraform, data pipelines, APIs, and the AI features on top. I write down what broke, what turned out to be wrong, and what actually held.
+        </p>
+
+        <div class="ledger-table" role="region" aria-label="Quick record">
+          <div class="ledger-row">
+            <span class="ledger-k">Current</span>
+            <span class="ledger-v">Backend Developer, Chryselys <span class="muted">(May 2026 — Present)</span></span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">Previously</span>
+            <span class="ledger-v">AI Engineer, eTeam <span class="muted">(Aug 2025 — May 2026 · 2-person team)</span></span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">Focus</span>
+            <span class="ledger-v">Backend, cloud infrastructure, data at scale, applied AI</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">Through-line</span>
+            <span class="ledger-v">Turn what was hardcoded into safe configuration</span>
+          </div>
+        </div>
+
+        <div class="hero__cta">
+          <a href="#ledger" class="link-primary">Read the field notes ↓</a>
+          <a href="#writing" class="link-quiet">Open the essays</a>
+          <a href="mailto:hemanthreddyannem@gmail.com" class="link-quiet">hemanthreddyannem@gmail.com</a>
+        </div>
+      </div>
+
+      <aside class="col-margin hero__margin" aria-label="Margin notes">
+        <div class="note note--ruled">
+          <span class="note__tag">Note 01 · Redaction rule</span>
+          <p>Every figure here traces to code, git history, or a document of record. Internal product names, client names, and billing amounts are intentionally omitted.</p>
+        </div>
+        <div class="note">
+          <span class="note__tag">Coordinates</span>
+          <p class="mono">17.385° N · 78.486° E<br>Rev. Dec 2026</p>
+        </div>
+        <div class="note note--tip">
+          <span class="note__tag">Reader hint</span>
+          <p>Try the <strong>Prose / YAML</strong> switch above to flip the experience record into structured frontmatter.</p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ============ METRICS STRIP ============ -->
+    <section class="spread stats-section" aria-label="Verified figures">
+      <div class="col-main">
+        <div class="stats" id="stats"></div>
+      </div>
+      <aside class="col-margin">
+        <div class="note">
+          <span class="note__tag">Note 02 · Scope check</span>
+          <p>Raw benchmark figures come from an internal run, not a client deliverable. Test count reflects engineering discipline, not a KPI.</p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ============ 01 SELECTED WORK (MYTH -> PROOF) ============ -->
+    <section id="ledger" class="spread section">
+      <div class="col-main">
+        <p class="section__kicker"><span class="red">I.</span> Selected Work — Assumptions &amp; Proof</p>
+        <h2 class="section__title">Things that looked right, <em>until measured.</em></h2>
+        <p class="section__intro">
+          Most portfolio summaries skip the wrong turn. Each entry below starts with the assumption that failed, crossed out in red pencil, and opens into what actually happened in code and logs.
+        </p>
+
+        <div id="cases" class="cases"></div>
+      </div>
+      <aside class="col-margin">
+        <div class="note note--sticky" id="active-margin">
+          <span class="note__tag">Active Citation</span>
+          <p id="active-margin-text">Select any entry on the left to inspect its verification note and current status.</p>
+          <p class="note__meta mono" id="active-margin-meta">Source: claims-checked record</p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ============ 02 EXPERIENCE (PROSE / YAML) ============ -->
+    <section id="experience" class="spread section">
+      <div class="col-main">
+        <div class="section__head-row">
+          <div>
+            <p class="section__kicker"><span class="red">II.</span> Career Record</p>
+            <h2 class="section__title">One year and a half, <em>owned end to end.</em></h2>
+          </div>
+          <span class="format-badge mono" id="format-badge">view: prose</span>
+        </div>
+
+        <div id="experience-prose" class="exp-list"></div>
+        <pre id="experience-yaml" class="yaml-block" hidden></pre>
+      </div>
+      <aside class="col-margin">
+        <div class="note note--ruled">
+          <span class="note__tag">Note 03 · Titles</span>
+          <p>Both employers issued junior-sounding official titles alongside full ownership. Official designations are printed verbatim alongside each role.</p>
+        </div>
+        <div class="note">
+          <span class="note__tag">Education</span>
+          <p><strong>BS Computer Science</strong> (4 year degree), Vishwa Vishwani Institute, Osmania University.<br><span class="mono muted">Oct 2022 – Sept 2026</span></p>
+          <p class="muted">Final year completed while working full time.</p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ============ 03 WRITING (BUILT-IN READER) ============ -->
+    <section id="writing" class="spread section">
+      <div class="col-main">
+        <p class="section__kicker"><span class="red">III.</span> Honest Writing</p>
+        <h2 class="section__title">Notes on mistakes, <em>constraints, and AI.</em></h2>
+        <p class="section__intro">
+          Short essays published on LinkedIn. Click any title to read the full text right here in a quiet reading sheet — no bounce required.
+        </p>
+
+        <ol id="articles" class="articles"></ol>
+      </div>
+      <aside class="col-margin">
+        <div class="note">
+          <span class="note__tag">Note 04 · Voice</span>
+          <p>Written plainly about real mistakes: trusting an AI-generated ER schema, designing without workspace constraints, and catching mental laziness early.</p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ============ 04 HOW I WORK ============ -->
+    <section id="principles" class="spread section">
+      <div class="col-main">
+        <p class="section__kicker"><span class="red">IV.</span> Working Habits</p>
+        <h2 class="section__title">Eight rules earned <em>the slow way.</em></h2>
+        <ol id="ways" class="ways"></ol>
+
+        <div class="sub-block">
+          <p class="section__kicker">Public Code · Small Builds</p>
+          <div id="side-projects" class="side-grid"></div>
+        </div>
+      </div>
+      <aside class="col-margin">
+        <div class="note note--ruled">
+          <span class="note__tag">Note 05 · Through-line</span>
+          <p>“What varies here, and can it be data instead?” — applied seven separate times across two employers, from region routing to SQL grants.</p>
+        </div>
+        <div class="note">
+          <span class="note__tag">Toolkit index</span>
+          <div id="toolkit-compact" class="kit-compact"></div>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ============ 05 COMMUNITY ============ -->
+    <section id="community" class="spread section">
+      <div class="col-main">
+        <p class="section__kicker"><span class="red">V.</span> Beyond Code</p>
+        <h2 class="section__title">200+ students, <em>24 hours, one plan.</em></h2>
+        <figure class="plate">
+          <img src="../shared/hackathon.jpg" alt="The organising team of Crackathon on stage at Vishwa Vishwani Institute, December 2024" loading="lazy">
+          <figcaption><span class="mono">FIG. 01</span> — Organising team, Crackathon, Vishwa Vishwani Institute (December 2024).</figcaption>
+        </figure>
+        <div class="community-copy" id="community-copy"></div>
+      </div>
+      <aside class="col-margin">
+        <div class="note note--ruled">
+          <span class="note__tag">Codexp Club · 2024–25</span>
+          <p>Co-founded the college technical club as Technical Head. Set up member selection and ran Skillverse, a learning cohort ending in a project demo day.</p>
+          <p><a class="inline-link" href="https://www.instagram.com/p/DFa4VLhTDOy/" target="_blank" rel="noopener">Skillverse demo day ↗</a></p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ============ CONTACT / COLOPHON ============ -->
+    <footer id="contact" class="spread footer">
+      <div class="col-main">
+        <p class="section__kicker"><span class="red">VI.</span> Correspondence</p>
+        <h2 class="footer__title">Let's build something <em>that holds up under scrutiny.</em></h2>
+        <p class="footer__lede">Open to backend, cloud infrastructure, and applied AI roles. Email is fastest.</p>
+        <p class="footer__mail"><a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com</a></p>
+        <ul class="footer__links">
+          <li><a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="../index.html">Compare all 3 concepts →</a></li>
+        </ul>
+        <p class="colophon mono">© 2026 Hemanth Reddy Annem · Concept 01: Field Ledger · Static HTML/CSS/JS, zero build step.</p>
+      </div>
+      <aside class="col-margin">
+        <div class="note">
+          <span class="note__tag">Colophon</span>
+          <p>Set in Newsreader, Inter, and JetBrains Mono on warm archival ground (<code>#F4F0E7</code>) with vermilion proof marks (<code>#B53A24</code>).</p>
+        </div>
+      </aside>
+    </footer>
+  </main>
+
+  <!-- ============ BUILT-IN ESSAY READER DRAWER ============ -->
+  <div class="drawer-backdrop" id="reader-backdrop" hidden></div>
+  <aside class="drawer" id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="drawer__bar">
+      <span class="mono muted" id="reader-meta"></span>
+      <div class="drawer__bar-right">
+        <a id="reader-ext" class="inline-link mono" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" class="drawer__close" id="reader-close" aria-label="Close essay">Close ×</button>
+      </div>
+    </div>
+    <article class="drawer__body">
+      <h2 id="reader-title" class="drawer__title"></h2>
+      <div id="reader-content" class="drawer__prose"></div>
+    </article>
+  </aside>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

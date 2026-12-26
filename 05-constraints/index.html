@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — Constraints Make It Real (Concept 05)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="chrome">
+    <a href="#top" class="chrome__brand">H.R.A. <span class="mono">CONSTRAINTS</span></a>
+    <div class="chrome__right">
+      <a href="../index.html" class="chrome__pill mono">← All 6</a>
+      <button type="button" class="chrome__pill mono" id="rec-btn">Record</button>
+    </div>
+  </header>
+
+  <!-- Sticky full-viewport scroll cinema -->
+  <div id="scroll-track">
+    <div class="stage" id="stage">
+      <canvas id="cinema" aria-hidden="true"></canvas>
+
+      <div class="film-frame">
+        <div class="caption-top mono">
+          <span id="ch-code">CH 01 / 07</span>
+          <span id="ch-label">IN ISOLATION</span>
+        </div>
+
+        <div class="caption-bottom">
+          <h1 id="ch-title" class="cinema-title">On paper, every system<br><em>looks flawless.</em></h1>
+          <p id="ch-copy" class="cinema-copy">No traffic. No permissions. No legacy workspace. Just a clean diagram floating in empty air.</p>
+          <div id="ch-actions" class="cinema-actions"></div>
+        </div>
+      </div>
+
+      <div class="progress-rail"><i id="prog"></i></div>
+    </div>
+  </div>
+
+  <!-- Minimal top anchor -->
+  <div id="top" style="position:absolute;top:0"></div>
+
+  <!-- Quick chapter jumper dots -->
+  <nav class="chapters" id="chapter-nav" aria-label="Film chapters"></nav>
+
+  <!-- Essay Reader Drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="essay-drawer" role="dialog" aria-modal="true" hidden>
+    <div class="drawer__bar mono">
+      <span id="e-meta"></span>
+      <div>
+        <a id="e-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" id="e-close">Close ×</button>
+      </div>
+    </div>
+    <div class="drawer__body">
+      <h2 id="e-title"></h2>
+      <div id="e-text"></div>
+    </div>
+  </aside>
+
+  <!-- Record Drawer -->
+  <aside class="drawer" id="rec-drawer" role="dialog" aria-modal="true" hidden>
+    <div class="drawer__bar mono">
+      <span>Verified public record</span>
+      <button type="button" id="r-close">Close ×</button>
+    </div>
+    <div class="drawer__body" id="r-body"></div>
+  </aside>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

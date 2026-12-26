@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — Parameterized Blueprint (Concept 02)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="hdr">
+    <div class="hdr__top">
+      <a href="#top" class="brand">
+        <span class="brand__box" aria-hidden="true">N</span>
+        <span>Hemanth Reddy Annem</span>
+        <span class="brand__code">DWG-02 · NIRMAN</span>
+      </a>
+      <nav class="hdr__nav" aria-label="Primary">
+        <a href="#blueprints">Blueprints</a>
+        <a href="#throughline">Through-line</a>
+        <a href="#experience">Specs</a>
+        <a href="#writing">Notes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="back-btn" href="../index.html">← All 3</a>
+    </div>
+    <div class="stage-rail" aria-label="Scroll progress stages">
+      <a href="#top" data-stage="top" class="is-active">00_OVERVIEW</a>
+      <span class="rail-arrow" aria-hidden="true">→</span>
+      <a href="#blueprints" data-stage="blueprints">01_SYSTEMS</a>
+      <span class="rail-arrow" aria-hidden="true">→</span>
+      <a href="#throughline" data-stage="throughline">02_CONFIG</a>
+      <span class="rail-arrow" aria-hidden="true">→</span>
+      <a href="#experience" data-stage="experience">03_RECORD</a>
+      <span class="rail-arrow" aria-hidden="true">→</span>
+      <a href="#writing" data-stage="writing">04_WRITING</a>
+      <span class="rail-arrow" aria-hidden="true">→</span>
+      <a href="#contact" data-stage="contact">05_CONTACT</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero">
+      <span class="tick tick--tl" aria-hidden="true">+</span>
+      <span class="tick tick--tr" aria-hidden="true">+</span>
+      <span class="tick tick--bl" aria-hidden="true">+</span>
+      <span class="tick tick--br" aria-hidden="true">+</span>
+
+      <div class="hero__left">
+        <p class="spec-label"><span class="brass">●</span> Backend &amp; AI Engineer · 17.385° N, 78.486° E · Hyderabad</p>
+        <h1 class="hero__title">Everything that varies<br><span class="brass">becomes a parameter.</span></h1>
+        <p class="hero__lede">
+          I build AWS systems from scratch — Terraform, pipelines, orchestrators, APIs, and applied AI. Across two employers and seven separate builds, the same habit kept showing up: find what was hardcoded, move it into configuration, and enforce the boundary that keeps it safe to change.
+        </p>
+        <div class="hero__actions">
+          <a href="#blueprints" class="btn btn--brass">Inspect interactive blueprints ↓</a>
+          <a href="mailto:hemanthreddyannem@gmail.com" class="btn btn--outline">hemanthreddyannem@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="hero__schematic panel">
+        <div class="panel__bar">
+          <span class="mono">FIG 00 · DESIGN PATTERN</span>
+          <div class="seg" role="group" aria-label="Toggle pattern">
+            <button type="button" data-hero-mode="hardcoded" aria-pressed="false">Before</button>
+            <button type="button" data-hero-mode="parameterized" aria-pressed="true">After</button>
+          </div>
+        </div>
+        <div id="hero-diagram" class="hero-diagram"></div>
+        <p class="panel__foot mono" id="hero-caption">One shared code path driven by validated configuration.</p>
+      </div>
+    </section>
+
+    <!-- ============ STATS BAR ============ -->
+    <section class="spec-strip" id="stats" aria-label="Key specifications"></section>
+
+    <!-- ============ ROLE LENS FILTER ============ -->
+    <section id="blueprints" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="spec-label">SHEET 01 / Interactive System Illustrations</p>
+          <h2 class="sec-title">Four builds, wired live to poke at.</h2>
+        </div>
+        <div class="lens-bar" role="group" aria-label="Highlight lens">
+          <span class="mono muted" style="font-size:0.68rem">LENS:</span>
+          <button type="button" class="lens-btn is-active" data-lens="all">All</button>
+          <button type="button" class="lens-btn" data-lens="backend">Backend &amp; Infra</button>
+          <button type="button" class="lens-btn" data-lens="data">Data at Scale</button>
+          <button type="button" class="lens-btn" data-lens="ai">Applied AI</button>
+        </div>
+      </div>
+      <p class="disclaimer mono">All diagrams below are simplified interactive illustrations — not live production telemetry. No internal product names or billing figures appear here.</p>
+
+      <!-- BP 01: Pharma DAG -->
+      <article class="bp-card" data-tags="backend data ai">
+        <div class="bp-card__head">
+          <div>
+            <span class="bp-id mono">BP-01 · PORTS &amp; ADAPTERS</span>
+            <h3>Pharma data engineering platform — 10-stage DAG</h3>
+          </div>
+          <div class="bp-controls">
+            <button type="button" class="ctrl-btn" id="dag-fail-toggle" aria-pressed="false">Simulate DQ leaf failure</button>
+            <button type="button" class="ctrl-btn" id="dag-reset">Reset engines</button>
+          </div>
+        </div>
+        <p class="bp-desc">Generic pattern illustration (not actual stage names or topology). Click any of six <span class="brass">dual-engine stages</span> to swap execution between <strong>Spark</strong> and <strong>Athena</strong> at launch, and toggle a failure on detached side leaves to see why downstream completion stays intact.</p>
+        <div class="dag-wrap" id="dag-stage"></div>
+        <div class="bp-metrics mono" id="dag-summary"></div>
+      </article>
+
+      <!-- BP 02 + BP 03 side by side -->
+      <div class="bp-grid-2">
+        <!-- BP 02: Multi-Region Config -->
+        <article class="bp-card" data-tags="backend ai">
+          <div class="bp-card__head">
+            <div>
+              <span class="bp-id mono">BP-02 · SINGLE CODE PATH</span>
+              <h3>Web voice interview — region as config</h3>
+            </div>
+          </div>
+          <p class="bp-desc">One ElevenLabs web-interview flow (30–200+/mo) parameterized across four regions. Separate from the US-only Telnyx phone screener (1,000+ calls/day).</p>
+          <div class="seg seg--full" id="region-switch" role="group" aria-label="Select region"></div>
+          <pre class="code-box" id="region-config"></pre>
+          <p class="bp-note mono" id="region-foot"></p>
+        </article>
+
+        <!-- BP 03: Policy as Data -->
+        <article class="bp-card" data-tags="backend ai">
+          <div class="bp-card__head">
+            <div>
+              <span class="bp-id mono">BP-03 · POLICY AS DATA</span>
+              <h3>Time-bound AWS access automation</h3>
+            </div>
+          </div>
+          <p class="bp-desc">Built solo in ~6.5 hrs (deployed &amp; demoed; pending formal review). Add a rule row live and watch an escalated request re-evaluate with <strong>zero deploy</strong>.</p>
+          <div class="policy-rules" id="policy-rules"></div>
+          <div class="policy-req" id="policy-req"></div>
+          <div class="bp-controls" style="margin-top:12px">
+            <button type="button" class="btn btn--brass btn--sm" id="policy-add">+ Add allow rule row</button>
+            <button type="button" class="ctrl-btn" id="policy-reset">Reset</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- BP 04: SQL Grant Scoper -->
+      <article class="bp-card" data-tags="backend data ai">
+        <div class="bp-card__head">
+          <div>
+            <span class="bp-id mono">BP-04 · FAIL-CLOSED GRANTS</span>
+            <h3>Multi-account cloud cost dashboard — SQL-scoped reads</h3>
+          </div>
+          <div class="seg" id="grant-switch" role="group" aria-label="Caller grant profile"></div>
+        </div>
+        <p class="bp-desc">Hackathon build extended through Nov 2026 (140 of 141 commits mine; dev demo account; Azure adapter written, not connected). Every read passes through one SQL path injecting caller grants. Values below are <em>illustrative units</em>, not billing dollars.</p>
+        <div class="sql-split">
+          <pre class="code-box" id="sql-preview"></pre>
+          <div class="table-wrap" id="sql-rows"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ THROUGH-LINE TABLE ============ -->
+    <section id="throughline" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="spec-label">SHEET 02 / Architectural Through-Line</p>
+          <h2 class="sec-title">Seven times, without naming it a slogan.</h2>
+        </div>
+      </div>
+      <div class="spec-table" id="throughline-table"></div>
+    </section>
+
+    <!-- ============ EXPERIENCE SPECS ============ -->
+    <section id="experience" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="spec-label">SHEET 03 / Experience Specification</p>
+          <h2 class="sec-title">Roles, ownership, and exact boundaries.</h2>
+        </div>
+      </div>
+      <div id="exp-grid" class="exp-specs"></div>
+
+      <div class="sub-grid">
+        <div class="panel panel--pad">
+          <p class="spec-label">Public Code</p>
+          <div id="side-list" class="side-list"></div>
+        </div>
+        <div class="panel panel--pad">
+          <p class="spec-label">Toolkit Matrix</p>
+          <div id="toolkit-grid" class="kit-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WRITING & PRINCIPLES ============ -->
+    <section id="writing" class="section">
+      <div class="sec-head">
+        <div>
+          <p class="spec-label">SHEET 04 / Writing &amp; Habits</p>
+          <h2 class="sec-title">Honest notes from building with AI.</h2>
+        </div>
+      </div>
+      <div id="articles-grid" class="articles-grid"></div>
+
+      <div class="principles-strip" id="ways-grid"></div>
+    </section>
+
+    <!-- ============ COMMUNITY ============ -->
+    <section class="section">
+      <div class="community-bp panel">
+        <div class="community-bp__img">
+          <img src="../shared/hackathon.jpg" alt="Crackathon organising team, December 2024" loading="lazy">
+          <span class="mono img-tag">ARCHIVE · DEC 2024 · 200+ PARTICIPANTS</span>
+        </div>
+        <div class="community-bp__body" id="community-bp"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT TITLE BLOCK ============ -->
+    <footer id="contact" class="title-block">
+      <div class="tb-main">
+        <p class="spec-label"><span class="brass">●</span> SHEET 05 / Ready to build</p>
+        <h2 class="tb-title">Let's design a system<br><span class="cyan">that stays easy to change.</span></h2>
+        <p class="tb-mail"><a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com ↗</a></p>
+      </div>
+      <div class="tb-meta mono">
+        <div><span>ENGINEER</span><b>Hemanth Reddy Annem</b></div>
+        <div><span>LOCATION</span><b>Hyderabad, IN (17.385° N, 78.486° E)</b></div>
+        <div><span>EDUCATION</span><b>BS CS (4 yr), Osmania Univ · 2022–2026</b></div>
+        <div><span>LINKS</span><b><a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn</a> · <a href="../index.html">All 3 concepts</a></b></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Reader Modal -->
+  <div class="modal-bg" id="modal-bg" hidden></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__head mono">
+      <span id="modal-meta"></span>
+      <div>
+        <a id="modal-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" id="modal-close">ESC / Close</button>
+      </div>
+    </div>
+    <div class="modal__body">
+      <h2 id="modal-title"></h2>
+      <div id="modal-text"></div>
+    </div>
+  </div>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

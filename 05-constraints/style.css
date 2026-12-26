@@ -1,0 +1,134 @@
+/* Concept 05: Constraints — Night plum cinema gliding into warm terracotta dawn */
+:root {
+  --ink-light: #f5ede2;
+  --ink-dark: #1f1716;
+  --gold: #e7b56a;
+  --terracotta: #d46545;
+  --sage: #8fd1b0;
+  --f-display: "Syne", system-ui, sans-serif;
+  --f-serif: "Cormorant Garamond", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #181216; color: var(--ink-light);
+  font: 400 16px/1.55 var(--f-serif); overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--f-mono); }
+a { color: inherit; }
+
+/* minimal top bar */
+.chrome {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px clamp(18px, 4vw, 44px);
+}
+.chrome__brand {
+  text-decoration: none; font: 700 0.9rem/1 var(--f-display); letter-spacing: 0.04em;
+  color: var(--fg, var(--ink-light)); transition: color 400ms ease;
+}
+.chrome__brand span { font-size: 0.65rem; opacity: 0.68; margin-left: 8px; font-weight: 400; letter-spacing: 0.14em; }
+.chrome__right { display: flex; gap: 8px; }
+.chrome__pill {
+  text-decoration: none; cursor: pointer; font-size: 0.68rem; letter-spacing: 0.06em;
+  padding: 8px 13px; border-radius: 999px; border: 1px solid currentColor;
+  background: transparent; color: var(--fg, var(--ink-light)); opacity: 0.85;
+  transition: opacity 160ms ease, background 160ms ease, color 400ms ease;
+}
+.chrome__pill:hover { opacity: 1; background: rgba(231, 181, 106, 0.16); }
+
+/* 7 chapters scroll height */
+#scroll-track { position: relative; height: 740vh; }
+.stage {
+  position: sticky; top: 0; height: 100svh; width: 100%; overflow: hidden;
+  --fg: #f5ede2;
+}
+#cinema { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.film-frame {
+  position: relative; z-index: 10; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 76px clamp(20px, 6vw, 84px) clamp(32px, 6vh, 64px);
+  pointer-events: none;
+}
+.caption-top {
+  display: flex; gap: 16px; font-size: 0.68rem; letter-spacing: 0.14em;
+  color: var(--fg); opacity: 0.78; transition: color 400ms ease;
+}
+.caption-top span:first-child { color: var(--terracotta); font-weight: 500; }
+
+.caption-bottom { max-width: 680px; pointer-events: auto; }
+.cinema-title {
+  margin: 0 0 12px;
+  font: 600 clamp(2.2rem, 5.2vw, 4.4rem)/0.98 var(--f-serif);
+  letter-spacing: -0.02em; color: var(--fg);
+  text-wrap: balance; transition: color 400ms ease, opacity 280ms ease;
+}
+.cinema-title em { font-style: italic; color: var(--gold); }
+.stage.is-light .cinema-title em { color: var(--terracotta); }
+.cinema-copy {
+  margin: 0; max-width: 52ch; font: 400 clamp(1.02rem, 1.5vw, 1.24rem)/1.5 var(--f-serif);
+  color: var(--fg); opacity: 0.88; transition: color 400ms ease;
+}
+
+.cinema-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.c-btn {
+  cursor: pointer; text-decoration: none;
+  font: 500 0.72rem/1 var(--f-mono); letter-spacing: 0.06em;
+  padding: 11px 16px; border-radius: 3px;
+  border: 1px solid var(--gold); background: rgba(231, 181, 106, 0.16); color: var(--fg);
+  transition: background 160ms ease, transform 120ms ease;
+}
+.stage.is-light .c-btn { border-color: var(--ink-dark); background: var(--ink-dark); color: #f4ebe0; }
+.c-btn:hover { background: var(--gold); color: #1b1412; }
+.c-btn--ghost { border-color: currentColor; background: transparent; opacity: 0.85; }
+.stage.is-light .c-btn--ghost { background: transparent; color: var(--ink-dark); }
+
+/* Right-side chapter rail */
+.chapters {
+  position: fixed; right: clamp(14px, 2.5vw, 30px); top: 50%; transform: translateY(-50%); z-index: 35;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.chapters button {
+  background: none; border: 0; padding: 2px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  font: 500 0.62rem/1 var(--f-mono); color: var(--fg, #f5ede2); opacity: 0.45; transition: 180ms ease;
+}
+.chapters button i { display: block; width: 18px; height: 1.5px; background: currentColor; transition: width 180ms ease; }
+.chapters button.is-active { opacity: 1; }
+.chapters button.is-active i { width: 32px; background: var(--terracotta); }
+
+.progress-rail { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.1); z-index: 20; }
+.progress-rail i { display: block; height: 100%; width: 0%; background: var(--terracotta); }
+
+/* Drawers */
+.scrim { position: fixed; inset: 0; z-index: 60; background: rgba(15, 10, 12, 0.56); backdrop-filter: blur(4px); }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 70; width: min(640px, 100%);
+  background: #f5ede2; color: #1f1716; display: flex; flex-direction: column;
+  box-shadow: -24px 0 60px rgba(0,0,0,0.3);
+}
+.drawer__bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 15px 24px; border-bottom: 1px solid rgba(31,23,22,0.15); font-size: 0.68rem; color: #64534c;
+}
+.drawer__bar div { display: flex; gap: 14px; align-items: center; }
+.drawer__bar a { color: var(--terracotta); text-decoration: none; }
+.drawer__bar button { background: #1f1716; color: #f5ede2; border: 0; padding: 7px 12px; font: inherit; cursor: pointer; }
+.drawer__body { padding: 30px 26px 64px; overflow-y: auto; }
+.drawer__body h2 { margin: 0 0 18px; font: 600 2rem/1.1 var(--f-serif); }
+.drawer__body p { margin: 0 0 1.15em; font-size: 1.08rem; line-height: 1.65; color: #3a2d29; }
+.r-job { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid rgba(31,23,22,0.14); }
+.r-job h3 { margin: 0 0 4px; font: 600 1.5rem/1.1 var(--f-serif); }
+.r-job .meta { font: 500 0.66rem/1 var(--f-mono); color: var(--terracotta); margin-bottom: 8px; }
+.r-job ul { margin: 0; padding-left: 18px; font-size: 0.96rem; color: #3a2d29; }
+.r-job li { margin-bottom: 5px; }
+
+@media (max-width: 760px) {
+  .chapters { display: none; }
+  .film-frame { padding-top: 68px; }
+}
+

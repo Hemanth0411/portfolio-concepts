@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Concepts (01–09) — Hemanth Reddy Annem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Noto+Serif+Devanagari:wght@600&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0f11; --card: #16181c; --line: rgba(255,255,255,0.1);
+      --ink: #f1f0ec; --muted: #989ca3;
+      --mono: "JetBrains Mono", ui-monospace, monospace; --sans: "Inter", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+
+    .top {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 18px; background: rgba(14,15,17,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .top__title { font: 600 0.88rem/1 var(--sans); margin-right: auto; white-space: nowrap; }
+    .top__title span { font: 400 0.68rem/1 var(--mono); color: var(--muted); margin-left: 6px; }
+    .switcher { display: inline-flex; gap: 2px; background: #0a0b0d; padding: 3px; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; max-width: 100%; }
+    .switcher button {
+      appearance: none; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 6px 8px; border-radius: 4px; font: 500 0.64rem/1 var(--mono); white-space: nowrap;
+    }
+    .switcher button[aria-pressed="true"] { background: var(--ink); color: #0e0f11; }
+    .vp-toggle { display: inline-flex; gap: 4px; }
+    .vp-toggle button { background: transparent; border: 1px solid var(--line); color: var(--muted); cursor: pointer; padding: 6px 8px; border-radius: 4px; font: 500 0.64rem/1 var(--mono); }
+    .vp-toggle button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+    .open-ext { font: 500 0.68rem/1 var(--mono); color: #9dd4e8; text-decoration: none; white-space: nowrap; }
+
+    .overview { max-width: 1340px; margin: 0 auto; padding: 40px 24px 64px; }
+    .overview__head { max-width: 72ch; margin-bottom: 28px; }
+    .overview__head .kicker { margin: 0 0 10px; font: 500 0.68rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #9dd4e8; }
+    .overview__head h1 { margin: 0 0 10px; font: 600 clamp(1.9rem, 3.6vw, 2.7rem)/1.1 var(--sans); letter-spacing: -0.025em; }
+    .overview__head p { margin: 0; color: var(--muted); }
+
+    .group-label {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+      margin: 34px 0 14px; padding-bottom: 9px; border-bottom: 1px solid var(--line);
+      font: 500 0.7rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .group-label--w3 { color: #9dd4e8; }
+    .group-label--w2 { color: #f6e13b; }
+    .group-label--w1 { color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column; transition: border-color 180ms ease, transform 180ms ease;
+    }
+    .card--w3 { border-color: rgba(157, 212, 232, 0.34); }
+    .card--w2 { border-color: rgba(246, 225, 59, 0.24); }
+    .card:hover { border-color: rgba(255,255,255,0.36); transform: translateY(-2px); }
+
+    .mock { height: 205px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .m-top { font: 500 0.58rem/1 var(--mono); letter-spacing: 0.08em; }
+
+    /* Wave 3 mocks */
+    .mock--ice { background: linear-gradient(180deg, #dcecf4 0%, #4b94b4 55%, #0c263c 100%); color: #eaf4fa; }
+    .mock--ice .m-top { color: #0e2433; }
+    .mock--ice h2 { margin: 0; font: 400 1.85rem/0.98 "Instrument Serif", Georgia, serif; text-shadow: 0 2px 12px rgba(0,0,0,0.2); }
+    .mock--ice h2 em { color: #f0c482; font-style: italic; }
+    .mock--ice .m-depth { font: 500 0.6rem/1 var(--mono); color: #f0c482; }
+
+    .mock--shift { background: linear-gradient(135deg, #f3ede1 0%, #eccea6 42%, #1e2a46 100%); color: #1d1a16; }
+    .mock--shift .m-top { color: #a84420; }
+    .mock--shift h2 { margin: 0; font: 500 1.78rem/1.02 "Fraunces", Georgia, serif; }
+    .mock--shift h2 em { color: #b8562b; font-style: italic; }
+    .mock--shift .m-dial { position: absolute; right: -26px; bottom: -26px; width: 112px; height: 112px; border-radius: 50%; border: 2px solid rgba(244,239,230,0.4); background: radial-gradient(circle, rgba(240,180,100,0.28), transparent 70%); }
+
+    .mock--four { background: #f2ece0; color: #182033; }
+    .mock--four .m-top { color: #c4502a; }
+    .mock--four h2 { margin: 0; font: 600 1.82rem/1 "Cormorant Garamond", Georgia, serif; }
+    .mock--four h2 em { color: #c4502a; font-style: italic; }
+    .mock--four .m-dev { position: absolute; right: 14px; bottom: 8px; font: 600 2.8rem/1 "Noto Serif Devanagari", serif; color: rgba(24,32,51,0.1); }
+    .mock--four .m-sub { font: 500 0.58rem/1 var(--mono); color: #2d6e5c; }
+
+    /* Wave 2 mocks */
+    .mock--gravity { background: #e9efe6; color: #13231d; }
+    .mock--gravity .m-top { color: #204ce5; }
+    .mock--gravity h2 { margin: 0; font: 400 1.7rem/0.98 "Instrument Serif", Georgia, serif; }
+    .mock--gravity h2 em { color: #e25b2d; font-style: italic; }
+    .mock--gravity .m-sq { display: flex; gap: 5px; }
+    .mock--gravity .m-sq i { width: 11px; height: 11px; display: block; }
+
+    .mock--constraints { background: linear-gradient(155deg, #181216 0%, #3b2626 60%, #9b5b48 100%); color: #f5ede2; }
+    .mock--constraints .m-top { color: #e7b56a; }
+    .mock--constraints h2 { margin: 0; font: 600 1.68rem/1.02 "Cormorant Garamond", Georgia, serif; }
+    .mock--constraints h2 em { color: #e7b56a; font-style: italic; }
+
+    .mock--dispatch { background: #f6f3ec; color: #0f1012; border-bottom: 2.5px solid #0f1012; }
+    .mock--dispatch .m-top { color: #1c45ff; font-weight: 700; }
+    .mock--dispatch h2 { margin: 0; font: 800 1.7rem/0.94 "Bricolage Grotesque", sans-serif; }
+    .mock--dispatch h2 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; background: #f6e13b; padding: 0 5px; }
+
+    /* Wave 1 mocks */
+    .mock--ledger { background: #f4f0e7; color: #17191c; }
+    .mock--ledger .m-top { color: #b53a24; }
+    .mock--ledger h2 { margin: 0; font: 500 1.48rem/1.08 "Newsreader", Georgia, serif; }
+    .mock--ledger h2 em { color: #b53a24; font-style: italic; }
+
+    .mock--bp { background: #0b1520; color: #e6eef5; background-image: linear-gradient(to right, rgba(122,199,224,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(122,199,224,0.08) 1px, transparent 1px); background-size: 22px 22px; }
+    .mock--bp .m-top { color: #7ac7e0; }
+    .mock--bp h2 { margin: 0; font: 700 1.4rem/1.06 "Space Grotesk", sans-serif; }
+    .mock--bp h2 span { color: #dfa357; }
+
+    .mock--bench { background: #121311; color: #ece9e1; }
+    .mock--bench .m-top { color: #7fd1a6; }
+    .mock--bench h2 { margin: 0; font: 800 1.4rem/1.05 "Plus Jakarta Sans", sans-serif; }
+    .mock--bench h2 span { color: #e9a04c; }
+
+    .card__body { padding: 17px; display: flex; flex-direction: column; flex: 1; gap: 9px; }
+    .card__title { margin: 0; font: 600 1.04rem/1.2 var(--sans); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .card__title small { font: 500 0.62rem/1 var(--mono); color: var(--muted); white-space: nowrap; }
+    .card__desc { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    .features { margin: 0; padding-left: 16px; font-size: 0.77rem; color: #c9ccd2; }
+    .features li { margin-bottom: 3px; }
+    .card__actions { margin-top: auto; padding-top: 9px; display: flex; gap: 8px; }
+    .btn {
+      flex: 1; text-align: center; text-decoration: none; cursor: pointer;
+      padding: 9px 10px; border-radius: 6px; font: 500 0.7rem/1 var(--mono);
+      border: 1px solid var(--line); background: #202329; color: var(--ink);
+    }
+    .btn--primary { background: var(--ink); color: #0e0f11; border-color: var(--ink); }
+
+    .note-strip {
+      margin-top: 30px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 8px;
+      background: #131519; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    .stage { height: calc(100vh - 53px); width: 100%; background: #090a0c; display: grid; place-items: center; }
+    .stage.is-mobile { padding: 16px; }
+    .stage iframe { width: 100%; height: 100%; border: 0; background: #111; }
+    .stage.is-mobile iframe { width: 390px; max-width: 100%; border-radius: 18px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .vp-toggle { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top__title">Concepts <span>01–09 · H.R.A.</span></div>
+    <div class="switcher" role="group" aria-label="Switch concept">
+      <button type="button" data-mode="grid" aria-pressed="true">Overview</button>
+      <button type="button" data-mode="07-core-sample/index.html" aria-pressed="false">07 Ice</button>
+      <button type="button" data-mode="08-two-clocks/index.html" aria-pressed="false">08 Shift</button>
+      <button type="button" data-mode="09-four-names/index.html" aria-pressed="false">09 Names</button>
+      <button type="button" data-mode="04-commit-gravity/index.html" aria-pressed="false">04 Gravity</button>
+      <button type="button" data-mode="05-constraints/index.html" aria-pressed="false">05 Cinema</button>
+      <button type="button" data-mode="06-dispatch/index.html" aria-pressed="false">06 Dispatch</button>
+      <button type="button" data-mode="01-field-ledger/index.html" aria-pressed="false">01 Ledger</button>
+      <button type="button" data-mode="02-blueprint/index.html" aria-pressed="false">02 BP</button>
+      <button type="button" data-mode="03-scale-bench/index.html" aria-pressed="false">03 Bench</button>
+    </div>
+    <div class="vp-toggle" id="vp-toggle" hidden>
+      <button type="button" data-vp="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-vp="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <a class="open-ext" id="open-ext" href="07-core-sample/index.html" target="_blank" rel="noopener" hidden>Full tab ↗</a>
+  </header>
+
+  <main id="overview" class="overview">
+    <div class="overview__head">
+      <p class="kicker">Zero internal stage names · Zero raw $ · Zero build step</p>
+      <h1>Nine concepts. Three personal originals on top.</h1>
+      <p>Wave 3 (<code>07</code>–<code>09</code>) adds a true <strong>ice-physics</strong> concept plus two built directly from your own story: completing your final year alongside a full-time 3–11 PM shift, and your four Sanskrit GitHub repo names.</p>
+    </div>
+
+    <div class="group-label group-label--w3">
+      <span>❄ Wave 3 · Personal Originals (New)</span>
+      <span>Ice Physics · 24-Hour Shift · Four Sanskrit Names</span>
+    </div>
+    <div class="grid">
+      <article class="card card--w3">
+        <div class="mock mock--ice">
+          <div class="m-top">07 · BELOW THE FROST LINE</div>
+          <h2>The real work is <em>below the ice.</em></h2>
+          <div class="m-depth">0 m SURFACE → -3,200 m BEDROCK</div>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">07 · Core Sample <small>Winter / Ice Physics</small></h3>
+          <p class="card__desc">Winter isn't wallpaper here — melt frosted glass with your cursor and drill through glacial strata.</p>
+          <ul class="features">
+            <li>Interactive frost pane you literally thaw by moving/dragging</li>
+            <li>Glacier depth gauge (`0 m → 3,200 m`) + rising trapped bubbles</li>
+            <li>Warm cabin-lamp bedrock ending (“Hyderabad, where it never snows”)</li>
+          </ul>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="07-core-sample/index.html">Preview here</button>
+            <a class="btn" href="07-core-sample/index.html">Open page ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--w3">
+        <div class="mock mock--shift">
+          <div class="m-top">08 · SHIFT · 15:00 — 23:00</div>
+          <h2>Final year. <em>Two clocks running.</em></h2>
+          <div class="m-dial" aria-hidden="true"></div>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">08 · Two Clocks <small>Personal · 24h Dial</small></h3>
+          <p class="card__desc">Based on finishing a 4-year BS CS alongside a full-time 3–11 PM shift &amp; 24-hour hackathon.</p>
+          <ul class="features">
+            <li>Giant Swiss 24-hour dial with highlighted 15:00–23:00 shift arc</li>
+            <li>Scroll OR drag the bottom hour scrubber through 7 moments</li>
+            <li>Room color glides morning → dusk shift → 2 AM → dawn essays</li>
+          </ul>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="08-two-clocks/index.html">Preview here</button>
+            <a class="btn" href="08-two-clocks/index.html">Open page ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--w3">
+        <div class="mock mock--four">
+          <div class="m-top">09 · NIRMĀṆA · VIŚLEṢAṆA · PRAMĀṆA · LIPI</div>
+          <h2>I name my tools after <em>how I think.</em></h2>
+          <span class="m-sub">hemanth.md → 4 chapters</span>
+          <span class="m-dev" aria-hidden="true">निर्माण</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">09 · Four Names <small>Personal · Sanskrit Series</small></h3>
+          <p class="card__desc">Built from your actual public repo names: Build, Analyze, Proof, and Writing.</p>
+          <ul class="features">
+            <li><code>Nirman-cli</code> tribute: live Markdown → animated folder tree</li>
+            <li><code>Vishleshana</code> tribute: interactive root-cause dependency graph</li>
+            <li><code>Pramāṇa</code> proof seals + <code>Lipi</code> broadsheet essay plates</li>
+          </ul>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="09-four-names/index.html">Preview here</button>
+            <a class="btn" href="09-four-names/index.html">Open page ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="group-label group-label--w2">
+      <span>★ Wave 2 · Experimental / Auteur</span>
+      <span>Scroll Choreography · Physics · Radio Zine</span>
+    </div>
+    <div class="grid">
+      <article class="card card--w2">
+        <div class="mock mock--gravity">
+          <div class="m-top">04 · COMMIT GRAVITY</div>
+          <h2>The parts <em>you don't see.</em></h2>
+          <div class="m-sq"><i style="background:#204ce5"></i><i style="background:#e25b2d"></i><i style="background:#0f7a5a"></i><i style="background:#13231d"></i></div>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">04 · Commit Gravity <small>Sage · Physics</small></h3>
+          <p class="card__desc">260 live blocks morphing across skew, 503 burst, 4 regions, 13× race &amp; gate flip.</p>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="04-commit-gravity/index.html">Preview</button>
+            <a class="btn" href="04-commit-gravity/index.html">Open ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--w2">
+        <div class="mock mock--constraints">
+          <div class="m-top">05 · CONSTRAINTS CINEMA</div>
+          <h2>Constraints <em>make it real.</em></h2>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">05 · Constraints <small>Night → Dawn</small></h3>
+          <p class="card__desc">Sticky 100svh isometric diorama gliding night plum to dawn with golden kintsugi essays.</p>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="05-constraints/index.html">Preview</button>
+            <a class="btn" href="05-constraints/index.html">Open ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--w2">
+        <div class="mock mock--dispatch">
+          <div class="m-top">06 · DISPATCH ZINE</div>
+          <h2>Hemanth Reddy <em>Annem.</em></h2>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">06 · DISPATCH <small>Loud · Human</small></h3>
+          <p class="card__desc">Interactive FM tuner dial, ticker, flickable sticker deck, &amp; honest scoreboard.</p>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="06-dispatch/index.html">Preview</button>
+            <a class="btn" href="06-dispatch/index.html">Open ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="group-label group-label--w1">
+      <span>Wave 1 · Structured Editions (Scrubbed)</span>
+      <span>Editorial · Blueprint · Instrument</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="mock mock--ledger"><div class="m-top">01 · FIELD LEDGER</div><h2>Evidence <em>in the margin.</em></h2></div>
+        <div class="card__body">
+          <h3 class="card__title">01 · Field Ledger <small>Light Editorial</small></h3>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="01-field-ledger/index.html">Preview</button>
+            <a class="btn" href="01-field-ledger/index.html">Open ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock mock--bp"><div class="m-top">02 · BLUEPRINT</div><h2>Everything <span>→ parameter.</span></h2></div>
+        <div class="card__body">
+          <h3 class="card__title">02 · Blueprint <small>Generic DAG</small></h3>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="02-blueprint/index.html">Preview</button>
+            <a class="btn" href="02-blueprint/index.html">Open ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock mock--bench"><div class="m-top">03 · SCALE BENCH</div><h2>Debugged <span>until it holds.</span></h2></div>
+        <div class="card__body">
+          <h3 class="card__title">03 · Scale Bench <small>Graphite</small></h3>
+          <div class="card__actions">
+            <button type="button" class="btn btn--primary" data-preview="03-scale-bench/index.html">Preview</button>
+            <a class="btn" href="03-scale-bench/index.html">Open ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="note-strip">
+      <span><strong>Folder:</strong> <code>E:\Personal\Personal\Tracker\portfolio-concepts\</code></span>
+      <span><strong>Audit:</strong> Zero internal product names, zero real DAG stage names, zero client names, zero raw billing $</span>
+    </div>
+  </main>
+
+  <section id="stage" class="stage" hidden>
+    <iframe id="frame" title="Portfolio concept preview" src="about:blank"></iframe>
+  </section>
+
+  <script>
+    const overview = document.getElementById("overview");
+    const stage = document.getElementById("stage");
+    const frame = document.getElementById("frame");
+    const vpToggle = document.getElementById("vp-toggle");
+    const openExt = document.getElementById("open-ext");
+    const switchBtns = document.querySelectorAll("[data-mode]");
+    function setMode(mode) {
+      switchBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+      if (mode === "grid") {
+        overview.hidden = false; stage.hidden = true; vpToggle.hidden = true; openExt.hidden = true;
+        frame.src = "about:blank";
+      } else {
+        overview.hidden = true; stage.hidden = false; vpToggle.hidden = false; openExt.hidden = false;
+        openExt.href = mode; frame.src = mode;
+      }
+    }
+    switchBtns.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+    document.querySelectorAll("[data-preview]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.preview)));
+    document.querySelectorAll("[data-vp]").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-vp]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        stage.classList.toggle("is-mobile", b.dataset.vp === "mobile");
+      })
+    );
+  </script>
+</body>
+</html>

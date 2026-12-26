@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — Two Clocks, One Year (Concept 08)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hud" id="hud">
+    <a class="brand" href="#top">Hemanth Reddy Annem <span class="mono">SHIFT</span></a>
+    <div class="hud__right">
+      <a href="../index.html" class="pill mono">← All 9</a>
+      <button type="button" class="pill mono" id="rec-open">Record</button>
+    </div>
+  </header>
+
+  <div id="top" style="position:absolute;top:0"></div>
+  <div id="track">
+    <div class="stage" id="stage">
+      <canvas id="dial" aria-hidden="true"></canvas>
+
+      <div class="layout">
+        <div class="copy-col">
+          <div class="time-badge mono">
+            <b id="clock-read">09:00</b>
+            <span id="clock-zone">HYDERABAD · IST</span>
+          </div>
+          <h1 id="s-title" class="title">Final year.<br><em>Two clocks running.</em></h1>
+          <p id="s-body" class="body">A full-time 4-year BS CS degree by day. A full-time backend &amp; AI engineering career by afternoon and night. Scroll — or drag the hour dial below — through one 24-hour cycle of how I work.</p>
+          <div id="s-actions" class="actions"></div>
+        </div>
+      </div>
+
+      <!-- Tactile 24-hour scrub bar -->
+      <div class="scrubber">
+        <div class="scrubber__ticks mono">
+          <span>09:00</span><span>15:00 SHIFT</span><span>18:30</span><span>21:00</span><span>23:00</span><span>02:00</span><span>06:00</span>
+        </div>
+        <input type="range" id="hour-scrub" min="0" max="600" value="0" aria-label="Scrub through the 24-hour cycle">
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawers -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="essay-d" role="dialog" aria-modal="true" hidden>
+    <div class="drawer__bar mono">
+      <span id="ed-meta"></span>
+      <div><a id="ed-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" id="ed-close">Close ×</button></div>
+    </div>
+    <div class="drawer__body"><h2 id="ed-title"></h2><div id="ed-prose"></div></div>
+  </aside>
+
+  <aside class="drawer" id="rec-d" role="dialog" aria-modal="true" hidden>
+    <div class="drawer__bar mono"><span>Verified public record</span><button type="button" id="rd-close">Close ×</button></div>
+    <div class="drawer__body" id="rd-body"></div>
+  </aside>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

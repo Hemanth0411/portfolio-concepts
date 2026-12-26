@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — Four Names (Concept 09)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Devanagari:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="#top" class="brand">
+      <span class="dev">नि</span>
+      <span>Hemanth Reddy Annem</span>
+    </a>
+    <nav class="nav mono" aria-label="Chapters">
+      <a href="#nirmana">01 Nirmāṇa</a>
+      <a href="#vishleshana">02 Viśleṣaṇa</a>
+      <a href="#pramana">03 Pramāṇa</a>
+      <a href="#lipi">04 Lipi</a>
+    </nav>
+    <div class="top__right mono">
+      <a href="../index.html" class="pill">← All 9</a>
+      <button type="button" class="pill pill--solid" id="rec-open">Record</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO: MARKDOWN -> TREE BUILDER (NIRMAN-CLI TRIBUTE) ============ -->
+    <section class="hero">
+      <div class="hero__left">
+        <p class="kicker mono">HYDERABAD · 17.385° N, 78.486° E</p>
+        <h1 class="h1">I name my tools<br>after <em>how I think.</em></h1>
+        <p class="lead">Across my public repos, four Sanskrit words kept coming up: <strong>Nirmāṇa</strong> (build), <strong>Viśleṣaṇa</strong> (analyze), <strong>Pramāṇa</strong> (proof), and <strong>Lipi</strong> (writing). Together they describe how I build backend and AI systems from scratch.</p>
+        <div class="hero__btns">
+          <button type="button" class="btn-main mono" id="build-btn">Run tree builder ↓</button>
+          <a href="mailto:hemanthreddyannem@gmail.com" class="btn-line mono">hemanthreddyannem@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="nirman-box">
+        <div class="nirman-box__bar mono">
+          <span>hemanth.md — declarative spec</span>
+          <span class="ok" id="build-status">READY</span>
+        </div>
+        <pre class="md-spec mono">hemanth/
+├── 01-nirmana/      <span class="cm"># systems built from scratch</span>
+├── 02-vishleshana/  <span class="cm"># reading &amp; debugging graphs</span>
+├── 03-pramana/      <span class="cm"># numbers backed by evidence</span>
+└── 04-lipi/         <span class="cm"># honest lessons written down</span></pre>
+        <div class="tree-out mono" id="tree-out"></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 NIRMANA (BUILD) ============ -->
+    <section id="nirmana" class="chapter">
+      <span class="watermark" aria-hidden="true">निर्माण</span>
+      <div class="ch-head">
+        <p class="kicker mono">01 · NIRMĀṆA — BUILD / CONSTRUCT</p>
+        <h2 class="h2">From blank folder to <em>working system.</em></h2>
+      </div>
+      <div class="build-grid" id="build-grid"></div>
+    </section>
+
+    <!-- ============ 02 VISHLESHANA (ANALYZE — INTERACTIVE GRAPH) ============ -->
+    <section id="vishleshana" class="chapter chapter--alt">
+      <span class="watermark" aria-hidden="true">विश्लेषण</span>
+      <div class="ch-head">
+        <p class="kicker mono">02 · VIŚLEṢAṆA — ANALYZE / DISSECT</p>
+        <h2 class="h2">Follow the dependency graph <em>before changing a line.</em></h2>
+        <p class="lead">Inspired by my codebase lens repo. Select any node in the graph below to inspect the real root cause it led to.</p>
+      </div>
+      <div class="graph-shell">
+        <svg id="dep-svg" viewBox="0 0 640 300" aria-label="Interactive root-cause dependency graph"></svg>
+        <div class="graph-panel" id="graph-panel"></div>
+      </div>
+    </section>
+
+    <!-- ============ 03 PRAMANA (PROOF SEALS) ============ -->
+    <section id="pramana" class="chapter">
+      <span class="watermark" aria-hidden="true">प्रमाण</span>
+      <div class="ch-head">
+        <p class="kicker mono">03 · PRAMĀṆA — PROOF / MEASURE</p>
+        <h2 class="h2">Every public figure <em>earns its seal.</em></h2>
+        <p class="lead">No invented metrics, no internal product names, no raw cloud billing dollars.</p>
+      </div>
+      <div class="seals" id="seals"></div>
+    </section>
+
+    <!-- ============ 04 LIPI (WRITING) ============ -->
+    <section id="lipi" class="chapter chapter--dark">
+      <span class="watermark watermark--dark" aria-hidden="true">लिपि</span>
+      <div class="ch-head">
+        <p class="kicker mono" style="color:#e6b484">04 · LIPI — SCRIPT / WRITING</p>
+        <h2 class="h2">Set down plainly, <em>mistakes included.</em></h2>
+      </div>
+      <div class="lipi-grid" id="lipi-grid"></div>
+    </section>
+
+    <!-- ============ COMMUNITY + FOOTER ============ -->
+    <section class="chapter closing">
+      <div class="closing__split">
+        <figure class="closing__img">
+          <img src="../shared/hackathon.jpg" alt="Crackathon organising team, December 2024" loading="lazy">
+          <figcaption class="mono">CRACKATHON · DEC 2024 · 200+ PARTICIPANTS · CODEXP CLUB</figcaption>
+        </figure>
+        <div>
+          <p class="kicker mono">HYDERABAD · READY TO BUILD</p>
+          <h2 class="h2">Let's build with <em>clarity.</em></h2>
+          <p class="lead">Open to backend, cloud infrastructure, and applied AI roles. BS Computer Science (4-year degree), Osmania University (2022–2026) — final year completed while working full time.</p>
+          <p class="closing__mail"><a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com ↗</a></p>
+          <div class="closing__links mono">
+            <a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="../index.html">← All 9 concepts</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="essay-d" role="dialog" aria-modal="true" hidden>
+    <div class="drawer__bar mono"><span id="ed-meta"></span><div><a id="ed-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" id="ed-close">Close ×</button></div></div>
+    <div class="drawer__body"><h2 id="ed-title"></h2><div id="ed-prose"></div></div>
+  </aside>
+  <aside class="drawer" id="rec-d" role="dialog" aria-modal="true" hidden>
+    <div class="drawer__bar mono"><span>Verified public record</span><button type="button" id="rd-close">Close ×</button></div>
+    <div class="drawer__body" id="rd-body"></div>
+  </aside>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

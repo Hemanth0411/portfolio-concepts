@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemanth Reddy Annem — 1,500 commits in motion (Concept 04)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Full-viewport living canvas of verified work tiles -->
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div id="hover-pill" class="hover-pill mono" hidden></div>
+
+  <!-- Minimal floating chrome -->
+  <header class="hud">
+    <a class="hud__name" href="#b0">Hemanth Reddy Annem</a>
+    <div class="hud__right">
+      <a class="hud__btn" href="../index.html">← All 6</a>
+      <button type="button" class="hud__btn hud__btn--dark" id="record-open">Full record</button>
+    </div>
+  </header>
+
+  <nav class="dots-nav" aria-label="Chapters" id="dots-nav"></nav>
+
+  <main id="chapters">
+    <!-- BEAT 0 -->
+    <section class="beat" id="b0" data-scene="scatter" data-label="Intro">
+      <div class="beat__card beat__card--hero">
+        <p class="eyebrow mono">Hyderabad · 17.385° N · 78.486° E</p>
+        <h1 class="display">I build the parts<br>of software <em>you don't see.</em></h1>
+        <p class="sub">Every square drifting behind this line is a real piece of work — <strong>1,221</strong> backend commits, <strong>139</strong> frontend, <strong>140</strong> on a cost dashboard, plus voice AI &amp; tooling. Move your cursor through them, then scroll.</p>
+        <div class="legend mono">
+          <span><i style="background:#204ce5"></i>Backend &amp; infra</span>
+          <span><i style="background:#e25b2d"></i>Data &amp; scale</span>
+          <span><i style="background:#0f7a5a"></i>Voice AI</span>
+          <span><i style="background:#13231d"></i>Access &amp; tooling</span>
+        </div>
+        <p class="cue mono">Scroll ↓ to reorganize the blocks</p>
+      </div>
+    </section>
+
+    <!-- BEAT 1 -->
+    <section class="beat beat--right" id="b1" data-scene="skew" data-label="860 GB">
+      <div class="beat__card">
+        <p class="eyebrow mono">01 / Scale</p>
+        <h2 class="title">860 GB raw.<br><em>7.2 billion rows</em><br>in one partition.</h2>
+        <p class="sub">When data gets heavy, evenly spread blocks don't stay even. One hot key turns orange and pulls the whole cluster toward it. More workers didn't fix that — fixing the key shape did.</p>
+      </div>
+    </section>
+
+    <!-- BEAT 2 -->
+    <section class="beat" id="b2" data-scene="burst" data-label="503 Burst">
+      <div class="beat__card">
+        <p class="eyebrow mono">02 / Incident</p>
+        <h2 class="title">Tiny files finished <em>too fast.</em></h2>
+        <p class="sub">Scaling up made an S3 write fail with <code>503 SlowDown</code>. The trigger wasn't file count — it was commit burst rate. Hit the switch below to watch coalesced writes calm the whole storm.</p>
+        <div class="inline-ctrl">
+          <button type="button" class="pill-toggle is-on" data-burst="chaos">Inherited burst (503)</button>
+          <button type="button" class="pill-toggle" data-burst="calm">Explicit sizing (calm)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 3 -->
+    <section class="beat beat--right" id="b3" data-scene="regions" data-label="Config">
+      <div class="beat__card">
+        <p class="eyebrow mono">03 / Through-line</p>
+        <h2 class="title">Find what's hardcoded.<br><em>Make it a row.</em></h2>
+        <p class="sub">One shared spine drives four careers-page web-interview regions (US, India, APAC, EMEA) handling 30–200+ interviews a month — cutting 3rd-party API calls by ~30%. Separate from a US-only phone screener running 1,000+ calls a day.</p>
+      </div>
+    </section>
+
+    <!-- BEAT 4 -->
+    <section class="beat" id="b4" data-scene="race" data-label="13× Faster">
+      <div class="beat__card">
+        <p class="eyebrow mono">04 / Proof</p>
+        <h2 class="title">800 DPU beat 120 DPU.<br><em>13× faster. 2.4× cheaper.</em></h2>
+        <p class="sub">On identical work, starving the cluster stretched wall time thirteenfold. A sizing constant four plans built on turned out to be wrong — proved two independent ways. Measure first, then scale.</p>
+        <div class="inline-ctrl">
+          <button type="button" class="pill-toggle is-on" id="replay-race">Replay race ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 5 -->
+    <section class="beat beat--right" id="b5" data-scene="policy" data-label="Policy">
+      <div class="beat__card">
+        <p class="eyebrow mono">05 / Zero-deploy</p>
+        <h2 class="title">Access rules<br><em>flipped without a deploy.</em></h2>
+        <p class="sub">Built an internal AWS access tool solo in ~6.5 hrs (deployed &amp; demoed; pending formal review). Rules live as rows — click below to watch escalated orange gates flip open live.</p>
+        <div class="inline-ctrl">
+          <button type="button" class="pill-toggle" id="flip-policy">Add allow rule row →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 6 -->
+    <section class="beat" id="b6" data-scene="essays" data-label="Writing">
+      <div class="beat__card beat__card--wide">
+        <p class="eyebrow mono">06 / Honest writing</p>
+        <h2 class="title">I write down where <em>I got it wrong.</em></h2>
+        <div class="essay-row" id="essay-row"></div>
+      </div>
+    </section>
+
+    <!-- BEAT 7 -->
+    <section class="beat beat--center" id="b7" data-scene="ring" data-label="Contact">
+      <div class="beat__card beat__card--center">
+        <p class="eyebrow mono">07 / Crackathon (200+ · 24h) → What's next</p>
+        <h2 class="display display--sm">Let's build something<br><em>that stays calm at scale.</em></h2>
+        <p class="sub" style="margin-inline:auto">Open to backend, cloud infrastructure &amp; applied AI roles. Currently Backend Developer at Chryselys (BS CS 4-year degree, Osmania Univ · 2022–2026).</p>
+        <p class="mail-link"><a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com ↗</a></p>
+        <div class="end-links mono">
+          <a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <button type="button" class="inline-link-btn" id="record-open-2">Open full record</button>
+          <a href="../index.html">← All 6 concepts</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Record Drawer (for recruiters wanting structured CV view) -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="sheet" id="record-sheet" role="dialog" aria-modal="true" aria-label="Full career record" hidden>
+    <div class="sheet__head mono">
+      <span>Verified public record (no internal names / no raw $)</span>
+      <button type="button" id="record-close">Close ×</button>
+    </div>
+    <div class="sheet__body" id="record-body"></div>
+  </aside>
+
+  <!-- Essay Reader Drawer -->
+  <aside class="sheet" id="essay-sheet" role="dialog" aria-modal="true" aria-labelledby="essay-title" hidden>
+    <div class="sheet__head mono">
+      <span id="essay-meta"></span>
+      <div>
+        <a id="essay-ext" href="#" target="_blank" rel="noopener" style="margin-right:14px">LinkedIn ↗</a>
+        <button type="button" id="essay-close">Close ×</button>
+      </div>
+    </div>
+    <div class="sheet__body">
+      <h2 id="essay-title" class="essay-reader-title"></h2>
+      <div id="essay-prose" class="essay-prose"></div>
+    </div>
+  </aside>
+
+  <script src="../shared/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
