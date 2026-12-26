@@ -128,7 +128,6 @@
           ${isOpen ? `
             <div class="case__body">
               <div class="case__reality"><strong>Verified finding</strong>${esc(c.reality)}</div>
-              ${c.body.map((p) => `<p>${esc(p)}</p>`).join("")}
               <ul class="case__facts">${c.facts.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join("")}</ul>
             </div>` : ""}
         </article>`;
@@ -163,20 +162,24 @@
     o.observe(el);
   });
 
-  /* ---------- Experience (Prose / Animated YAML Typewriter) ---------- */
+  /* ---------- Experience (Compact expandable rows / Animated YAML Typewriter) ---------- */
   $("#experience-prose").innerHTML = D.experience
     .map(
-      (job) => `
-      <article class="exp rv">
-        <div class="exp__top">
-          <h3 class="exp__role">${esc(job.role)} <span class="exp__org">at ${esc(job.org)}</span></h3>
-          <span class="exp__period">${esc(job.period)} · ${esc(job.place)}</span>
+      (job, idx) => `
+      <details class="exp rv" ${idx === 0 ? "open" : ""}>
+        <summary class="exp__sum-row">
+          <div>
+            <h3 class="exp__role">${esc(job.role)} <span class="exp__org">at ${esc(job.org)}</span></h3>
+            <span class="exp__period">${esc(job.period)} · ${esc(job.place)}</span>
+          </div>
+          <span class="exp__toggle mono">Details +</span>
+        </summary>
+        <div class="exp__drawer">
+          <ul class="exp__bullets">${job.bullets.slice(0, 4).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+          <div class="exp__meta">${job.stack.slice(0, 8).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+          <p class="exp__note">${esc(job.caveat)}</p>
         </div>
-        <p class="exp__summary">${esc(job.summary)}</p>
-        <ul class="exp__bullets">${job.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-        <div class="exp__meta">${job.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        <p class="exp__note">${esc(job.officialTitle)} — ${esc(job.caveat)}</p>
-      </article>`
+      </details>`
     )
     .join("");
 
@@ -243,8 +246,8 @@
   backdrop.addEventListener("click", closeArticle);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !reader.hidden) closeArticle(); });
 
-  /* ---------- Ways, Side, Toolkit, Community ---------- */
-  $("#ways").innerHTML = D.ways.map((w) => `<li class="way rv"><span class="way__num">${esc(w.num)}</span><h3>${esc(w.title)}</h3><p>${esc(w.body)}</p><div class="way__proof">${esc(w.proof)}</div></li>`).join("");
+  /* ---------- Ways (Short punchy aphorisms, zero text walls), Side, Toolkit, Community ---------- */
+  $("#ways").innerHTML = D.ways.map((w) => `<li class="way rv"><span class="way__num">${esc(w.num)}</span><h3>${esc(w.title)}</h3><div class="way__proof">${esc(w.proof)}</div></li>`).join("");
   $("#side-projects").innerHTML = D.sideProjects.map((p) => `<a class="side-card rv" href="${esc(p.url)}" target="_blank" rel="noopener"><h3><span>${esc(p.title)}</span><span class="mono muted" style="font-size:0.7rem">${esc(p.year)} ↗</span></h3><p>${esc(p.summary)}</p><div class="side-card__stack">${p.stack.map(esc).join(" · ")}</div></a>`).join("");
   $("#toolkit-compact").innerHTML = D.toolkit.map((g) => `<div><b>${esc(g.group)}</b><span>${g.items.map(esc).join(", ")}</span></div>`).join("");
   $("#community-copy").innerHTML = D.community.copy.map((p) => `<p>${esc(p)}</p>`).join("") + `<p><a class="inline-link mono" style="font-size:0.78rem" href="${esc(D.community.eventLink)}" target="_blank" rel="noopener">See Crackathon photos ↗</a></p>`;
