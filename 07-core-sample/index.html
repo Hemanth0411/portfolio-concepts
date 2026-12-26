@@ -3,144 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hemanth Reddy Annem — Below the Frost Line (Concept 07)</title>
+  <title>Hemanth Reddy Annem — Winter Night &amp; Snowfall (Concept 07)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Background glacial strata + drifting trapped air bubbles -->
-  <canvas id="glacier" aria-hidden="true"></canvas>
+  <!-- Full-viewport living winter alpine canvas: twilight sky, moon, parallax ridges, glowing cabin & wind-blown snow -->
+  <canvas id="winter" aria-hidden="true"></canvas>
 
-  <!-- Minimal floating HUD -->
-  <header class="hud" id="hud">
-    <a class="hud__brand" href="#surface">H.R.A. <span class="mono">ICE CORE</span></a>
-    <div class="hud__right">
-      <a class="hud__pill mono" href="../index.html">← All 9</a>
-      <button type="button" class="hud__pill mono" id="rec-open">Record</button>
+  <header class="hud">
+    <a class="brand" href="#top">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Hemanth Reddy Annem</span>
+    </a>
+    <div class="hud__right mono">
+      <div class="wind-seg" role="group" aria-label="Snowfall intensity">
+        <button type="button" data-wind="calm" aria-pressed="false">Calm</button>
+        <button type="button" data-wind="steady" aria-pressed="true">Snow</button>
+        <button type="button" data-wind="blizzard" aria-pressed="false">Blizzard</button>
+      </div>
+      <a href="../index.html" class="pill">← All 9</a>
+      <button type="button" class="pill pill--warm" id="rec-open">Record</button>
     </div>
   </header>
 
-  <!-- Live Depth Core Gauge -->
-  <aside class="depth-gauge mono" id="depth-gauge" aria-hidden="true">
-    <div class="depth-gauge__bar"><i id="depth-fill"></i></div>
-    <span id="depth-val">0 m</span>
-    <span class="depth-sub" id="depth-layer">SURFACE</span>
-  </aside>
-
-  <main>
-    <!-- ============ SURFACE (INTERACTIVE MELT-THE-FROST HERO) ============ -->
-    <section class="surface" id="surface">
-      <div class="surface__under">
+  <main id="top">
+    <!-- Hero -->
+    <section class="beat beat--hero">
+      <div class="copy copy--center">
         <p class="eyebrow mono">17.385° N · 78.486° E · Made in Hyderabad, where it never snows</p>
-        <h1 class="hero-title">What you see is calm.<br><em>The real work is below the ice.</em></h1>
-        <p class="hero-sub">I'm <strong>Hemanth Reddy Annem</strong> — a backend and AI engineer owning AWS systems end to end. Move your cursor to thaw the frost, then drill downward through the layers.</p>
-        <div class="hero-actions">
-          <a href="#strata" class="btn-ice">Drill downward ↓</a>
-          <button type="button" class="btn-ghost" id="thaw-btn">Melt all frost</button>
+        <h1 class="display">Quiet systems.<br><em>Built to hold the storm.</em></h1>
+        <p class="sub">Backend &amp; AI engineer owning AWS end to end — design, Terraform, pipelines, APIs, and applied AI. Move your cursor to bend the wind.</p>
+        <div class="cta-row">
+          <a href="#work" class="btn-warm">Walk the ridge ↓</a>
+          <a href="mailto:hemanthreddyannem@gmail.com" class="btn-ghost">hemanthreddyannem@gmail.com</a>
         </div>
       </div>
-
-      <!-- Interactive Frosted Glass Canvas you melt with your cursor! -->
-      <canvas id="frost" aria-label="Interactive frost glass overlay — move cursor or drag to melt"></canvas>
-      <p class="frost-hint mono" id="frost-hint">Move cursor / touch to melt the frost</p>
     </section>
 
-    <!-- ============ ICE CORE STRATA ============ -->
-    <div id="strata">
-      <section class="layer layer--right" data-depth="120 m" data-layer="PACK ICE">
-        <article class="specimen">
-          <span class="spec-tag mono">01 · -120 m · THE THROUGH-LINE</span>
-          <h2>Cold surface.<br><em>One warm rule underneath.</em></h2>
-          <p>Across two employers, I keep reaching for the same move: find what was hardcoded, turn it into configuration, and build the boundary that keeps it safe to change — from region routing to access policy rows to SQL grants.</p>
-        </article>
-      </section>
+    <!-- Chapter 1 -->
+    <section class="beat" id="work">
+      <div class="copy">
+        <p class="eyebrow mono">01 · THE THROUGH-LINE</p>
+        <h2 class="h2">Turn what's hardcoded<br><em>into safe configuration.</em></h2>
+        <p class="sub">From region routing to policy rows to SQL grants — one calm habit applied seven separate times across two employers.</p>
+      </div>
+    </section>
 
-      <section class="layer" data-depth="410 m" data-layer="COMPRESSED CORE">
-        <article class="specimen">
-          <span class="spec-tag mono">02 · -410 m · VOICE IN PRODUCTION</span>
-          <h2>Two systems.<br><em>Never confused.</em></h2>
-          <p>At eTeam (2-person team), I extended a careers-page web interview (ElevenLabs) across 4 regions — US, India, APAC, EMEA — handling <strong>30–200+ interviews/month</strong> (~30% fewer 3rd-party calls). Separate from a US-only Telnyx phone screener doing <strong>1,000+ calls/day</strong>.</p>
-        </article>
-      </section>
+    <!-- Chapter 2 -->
+    <section class="beat beat--right">
+      <div class="copy">
+        <p class="eyebrow mono">02 · CHRYSELYS · DEV &amp; STAGING</p>
+        <h2 class="h2">860 GB raw.<br><em>7.2B rows, one partition.</em></h2>
+        <p class="sub">Sole backend &amp; infrastructure engineer building a pharma data platform from scratch on AWS: 99 Terraform files (~10,800 lines), 10-stage Spark/Athena pipeline, atomic DynamoDB leases, fail-closed Cognito RBAC. <strong>1,221 of 1,222</strong> backend commits mine.</p>
+      </div>
+    </section>
 
-      <section class="layer layer--right" data-depth="860 m" data-layer="BENCHMARK STRATUM">
-        <article class="specimen specimen--amber">
-          <span class="spec-tag mono">03 · -860 m · PHARMA PLATFORM</span>
-          <h2>860 GB raw.<br><em>7.2 billion rows, one partition.</em></h2>
-          <p>Sole backend &amp; infrastructure engineer building from scratch on AWS (dev &amp; staging): <strong>99 Terraform files</strong> (~10,800 lines), a 10-stage pipeline on Spark/Athena, atomic DynamoDB leases, fail-closed Cognito RBAC, and LLM source mapping. 1,221 of 1,222 backend commits mine.</p>
-        </article>
-      </section>
+    <!-- Chapter 3 -->
+    <section class="beat">
+      <div class="copy">
+        <p class="eyebrow mono">03 · MEASURED IN THE COLD</p>
+        <h2 class="h2">800 DPU beat 120 DPU.<br><em>13× faster. 2.4× cheaper.</em></h2>
+        <p class="sub">Fixed a 2-second S3 <code>503 SlowDown</code> burst triggered by tiny files finishing too fast, and disproved a 10× sizing constant two independent ways (one table shrank to 0.25×).</p>
+      </div>
+    </section>
 
-      <section class="layer" data-depth="1,420 m" data-layer="FRACTURE ZONE">
-        <article class="specimen">
-          <span class="spec-tag mono">04 · -1,420 m · WHERE IT BROKE</span>
-          <h2>Three things only<br><em>pressure reveals.</em></h2>
-          <ul class="core-list">
-            <li><b>2-second S3 503 storm:</b> tiny files finished too fast on a bigger cluster. Decoupled write sizing + 0.3 s source check.</li>
-            <li><b>10× constant disproved:</b> verified two independent ways; one table shrank to 0.25×.</li>
-            <li><b>800 vs 120 DPU:</b> scaling UP was <strong>13× faster</strong> and <strong>2.4× cheaper</strong> on identical work.</li>
-          </ul>
-        </article>
-      </section>
+    <!-- Chapter 4 -->
+    <section class="beat beat--right">
+      <div class="copy">
+        <p class="eyebrow mono">04 · ETEAM · 2ND AI HIRE</p>
+        <h2 class="h2">Two voice systems.<br><em>One shared discipline.</em></h2>
+        <p class="sub">2nd AI engineer hired by eTeam (while still in college), working exclusively on eTeam projects alongside a partner AI team. Web interview (ElevenLabs, 4 regions: <strong>30–200+/mo</strong>, ~30% fewer 3rd-party calls) + US-only Telnyx phone screener (<strong>1,000+ calls/day</strong>).</p>
+      </div>
+    </section>
 
-      <section class="layer layer--right" data-depth="2,100 m" data-layer="CLEAR CRYSTAL">
-        <article class="specimen">
-          <span class="spec-tag mono">05 · -2,100 m · ACCESS &amp; COST</span>
-          <h2>Policy as rows.<br><em>Grants in the query.</em></h2>
-          <p>Built an internal AWS access tool solo in ~6.5 hrs — adding a rule flipped an escalated request with zero deploy (deployed &amp; demoed; pending formal review). Also built a multi-account cost dashboard (140/141 commits; dev demo; Azure adapter not connected) where empty days no longer blind the rolling median.</p>
-        </article>
-      </section>
+    <!-- Chapter 5: Essays -->
+    <section class="beat beat--center">
+      <div class="copy copy--wide">
+        <p class="eyebrow mono">05 · NOTES FROM THE QUIET SIDE</p>
+        <h2 class="h2">Honest writing on <em>mistakes &amp; AI.</em></h2>
+        <div class="essays" id="essays"></div>
+      </div>
+    </section>
 
-      <section class="layer" data-depth="2,850 m" data-layer="TRAPPED BUBBLES">
-        <article class="specimen specimen--wide">
-          <span class="spec-tag mono">06 · -2,850 m · HONEST WRITING</span>
-          <h2>Preserved in the ice —<br><em>the mistakes that taught me.</em></h2>
-          <div class="bubble-grid" id="essays"></div>
-        </article>
-      </section>
-
-      <!-- ============ BEDROCK (WARM CABIN LAMP GLOW) ============ -->
-      <section class="bedrock" data-depth="3,200 m" data-layer="BEDROCK">
-        <div class="lamp" aria-hidden="true"></div>
-        <div class="bedrock__card">
-          <span class="spec-tag mono" style="color:#f0c482">07 · BEDROCK · HYDERABAD</span>
-          <h2>Still warm down here.<br><em>Let's build something that holds.</em></h2>
-          <p>Open to backend, cloud infrastructure &amp; applied AI roles. BS Computer Science (4-year degree), Osmania University (2022–2026) — final year completed while working full time. Organised Crackathon (200+ students, 24 hrs).</p>
-          <a class="bedrock__mail" href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com ↗</a>
-          <div class="bedrock__links mono">
-            <a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <button type="button" id="rec-open-2">Full record</button>
-            <a href="../index.html">← All 9 concepts</a>
-          </div>
+    <!-- Contact horizon beside the glowing cabin -->
+    <section class="beat beat--end" id="contact">
+      <div class="copy copy--center">
+        <p class="eyebrow mono">06 · CABIN LAMP ON · HYDERABAD</p>
+        <h2 class="display display--sm">Let's build something<br><em>worth keeping warm.</em></h2>
+        <p class="sub">Open to backend, cloud infrastructure &amp; applied AI roles. BS CS (4-year degree), Osmania University (2022–2026) — final year completed while working full time.</p>
+        <p class="mail-line"><a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com ↗</a></p>
+        <div class="links mono">
+          <a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <button type="button" id="rec-open-2">Full record</button>
+          <a href="../index.html">← All 9 concepts</a>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Essay & Record drawers -->
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="essay-d" role="dialog" aria-modal="true" hidden>
-    <div class="drawer__bar mono">
-      <span id="ed-meta"></span>
-      <div>
-        <a id="ed-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <button type="button" id="ed-close">Close ×</button>
-      </div>
-    </div>
-    <div class="drawer__body">
-      <h2 id="ed-title"></h2>
-      <div id="ed-prose"></div>
-    </div>
+    <div class="drawer__bar mono"><span id="ed-meta"></span><div><a id="ed-ext" href="#" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" id="ed-close">Close ×</button></div></div>
+    <div class="drawer__body"><h2 id="ed-title"></h2><div id="ed-prose"></div></div>
   </aside>
-
   <aside class="drawer" id="rec-d" role="dialog" aria-modal="true" hidden>
-    <div class="drawer__bar mono">
-      <span>Verified public record</span>
-      <button type="button" id="rd-close">Close ×</button>
-    </div>
+    <div class="drawer__bar mono"><span>Verified public record</span><button type="button" id="rd-close">Close ×</button></div>
     <div class="drawer__body" id="rd-body"></div>
   </aside>
 
@@ -148,4 +119,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-

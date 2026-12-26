@@ -4,190 +4,198 @@
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- Interactive Frost Pane WITH shimmering hex crystals & warm thermal glow ---------- */
-  const frost = $("#frost");
-  const fctx = frost.getContext("2d");
-  const thawBtn = $("#thaw-btn");
-  const frostHint = $("#frost-hint");
-  let cleared = false;
+  /* ---------- LIVING WINTER NIGHT & SNOWFALL CANVAS ---------- */
+  const canvas = $("#winter");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  let windPreset = "steady";
+  let wind = 0.6, windTarget = 0.6, pointerX = 0.5;
+  let lastY = scrollY, scrollVel = 0;
 
-  function drawHex(x, y, r, a) {
-    fctx.save();
-    fctx.translate(x, y);
-    fctx.strokeStyle = `rgba(255,255,255,${a})`;
-    fctx.lineWidth = 1;
-    for (let i = 0; i < 6; i++) {
-      fctx.rotate(Math.PI / 3);
-      fctx.beginPath(); fctx.moveTo(0, 0); fctx.lineTo(0, -r); fctx.stroke();
-      fctx.beginPath(); fctx.moveTo(0, -r * 0.6); fctx.lineTo(-r * 0.22, -r * 0.8); fctx.stroke();
-      fctx.beginPath(); fctx.moveTo(0, -r * 0.6); fctx.lineTo(r * 0.22, -r * 0.8); fctx.stroke();
-    }
-    fctx.restore();
+  const PRESETS = {
+    calm: { count: 95, speed: 0.55, windMul: 0.35 },
+    steady: { count: 190, speed: 1.0, windMul: 1.0 },
+    blizzard: { count: 320, speed: 2.35, windMul: 3.4 },
+  };
+
+  let flakes = [];
+  const stars = Array.from({ length: 65 }, () => ({ x: Math.random(), y: Math.random() * 0.58, r: 0.6 + Math.random() * 1.4, p: Math.random() * 6.28 }));
+  const smoke = [];
+
+  function makeFlake(randomY) {
+    const z = Math.random(); // 0 far bokeh -> 1 near crisp
+    return {
+      x: Math.random() * (W + 200) - 100,
+      y: randomY ? Math.random() * H : -20,
+      z,
+      r: 0.8 + z * 3.1,
+      vy: 0.35 + z * 1.55,
+      sway: Math.random() * 6.28,
+      swaySpd: 0.008 + Math.random() * 0.016,
+      a: 0.22 + z * 0.65,
+    };
   }
 
-  function paintFrost() {
-    const r = frost.getBoundingClientRect();
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    frost.width = r.width * dpr; frost.height = r.height * dpr;
-    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    fctx.globalCompositeOperation = "source-over";
-    const g = fctx.createLinearGradient(0, 0, r.width, r.height);
-    g.addColorStop(0, "rgba(214,234,246,0.78)"); g.addColorStop(1, "rgba(170,208,230,0.84)");
-    fctx.fillStyle = g; fctx.fillRect(0, 0, r.width, r.height);
-    for (let i = 0; i < 42; i++) drawHex(Math.random() * r.width, Math.random() * r.height, 8 + Math.random() * 14, 0.22 + Math.random() * 0.28);
-    for (let i = 0; i < 380; i++) {
-      fctx.fillStyle = `rgba(255,255,255,${0.2 + Math.random() * 0.45})`;
-      fctx.beginPath(); fctx.arc(Math.random() * r.width, Math.random() * r.height, Math.random() * 2 + 0.4, 0, Math.PI * 2); fctx.fill();
-    }
-    fctx.globalCompositeOperation = "destination-out";
-    const hole = fctx.createRadialGradient(r.width / 2, r.height / 2, 16, r.width / 2, r.height / 2, Math.min(r.width, r.height) * 0.34);
-    hole.addColorStop(0, "rgba(0,0,0,0.92)"); hole.addColorStop(1, "rgba(0,0,0,0)");
-    fctx.fillStyle = hole; fctx.fillRect(0, 0, r.width, r.height);
-  }
-
-  function meltAt(clientX, clientY) {
-    if (cleared) return;
-    const rect = frost.getBoundingClientRect();
-    const x = clientX - rect.left, y = clientY - rect.top;
-    fctx.globalCompositeOperation = "destination-out";
-    const rad = fctx.createRadialGradient(x, y, 8, x, y, 105);
-    rad.addColorStop(0, "rgba(0,0,0,0.75)"); rad.addColorStop(1, "rgba(0,0,0,0)");
-    fctx.fillStyle = rad; fctx.beginPath(); fctx.arc(x, y, 105, 0, Math.PI * 2); fctx.fill();
-    frostHint.style.opacity = "0";
-  }
-  frost.addEventListener("pointermove", (e) => meltAt(e.clientX, e.clientY));
-  frost.addEventListener("pointerdown", (e) => meltAt(e.clientX, e.clientY));
-  thawBtn.addEventListener("click", () => {
-    cleared = !cleared; frost.classList.toggle("is-cleared", cleared);
-    thawBtn.textContent = cleared ? "Re-freeze frost" : "Melt all frost";
-    frostHint.style.opacity = cleared ? "0" : "1";
-    if (!cleared) paintFrost();
-  });
-
-  /* ---------- LIVING GLACIER: God-rays + cursor-swirling bubbles + fracture crack + bedrock embers ---------- */
-  const gCanvas = $("#glacier"), gctx = gCanvas.getContext("2d");
-  const hud = $("#hud"), gauge = $("#depth-gauge");
-  let W = 0, H = 0, DPR = 1, p = 0, mx = -999, my = -999;
-
-  const bubbles = Array.from({ length: 110 }, () => ({
-    x: Math.random(), y: Math.random(), r: 1 + Math.random() * 4.5,
-    speed: 0.00018 + Math.random() * 0.0006, a: 0.09 + Math.random() * 0.3,
-    drift: Math.random() * 6.28, ox: 0, oy: 0,
-  }));
-  const embers = Array.from({ length: 40 }, () => ({
-    x: Math.random(), y: Math.random(), r: 1.2 + Math.random() * 2.2,
-    vy: 0.0008 + Math.random() * 0.0014, p: Math.random() * 6.28,
-  }));
-  const STOPS = [[200, 225, 238], [82, 152, 186], [24, 80, 118], [10, 34, 58], [6, 14, 24]];
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-  function resizeGlacier() {
+  function resize() {
     DPR = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
-    gCanvas.width = W * DPR; gCanvas.height = H * DPR;
-    gctx.setTransform(dprScale(DPR), 0, 0, dprScale(DPR), 0, 0);
-    paintFrost();
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    syncFlakeCount();
   }
-  const dprScale = (v) => v;
-
-  function renderGlacier(t) {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    p = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
-
-    const scaled = p * (STOPS.length - 1);
-    const i0 = Math.min(STOPS.length - 2, Math.floor(scaled));
-    const lt = scaled - i0;
-    const cTop = `rgb(${Math.round(lerp(STOPS[i0][0], STOPS[i0+1][0], lt))},${Math.round(lerp(STOPS[i0][1], STOPS[i0+1][1], lt))},${Math.round(lerp(STOPS[i0][2], STOPS[i0+1][2], lt))})`;
-    const cBot = `rgb(${Math.max(4, Math.round(lerp(STOPS[i0][0], STOPS[i0+1][0], lt) - 24))},${Math.max(9, Math.round(lerp(STOPS[i0][1], STOPS[i0+1][1], lt) - 22))},${Math.max(18, Math.round(lerp(STOPS[i0][2], STOPS[i0+1][2], lt) - 18))})`;
-    const grad = gctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, cTop); grad.addColorStop(1, cBot);
-    gctx.fillStyle = grad; gctx.fillRect(0, 0, W, H);
-
-    // Swaying caustic god-rays pouring down from the icy surface!
-    const rayAlpha = clamp(1 - p * 1.15, 0.08, 0.34);
-    for (let k = 0; k < 5; k++) {
-      const rx = W * (0.14 + k * 0.18) + Math.sin(t * 0.0005 + k * 1.3) * 45;
-      const rg = gctx.createLinearGradient(rx, 0, rx + 90, H * 0.88);
-      rg.addColorStop(0, `rgba(218, 244, 255, ${rayAlpha})`);
-      rg.addColorStop(1, "rgba(218, 244, 255, 0)");
-      gctx.fillStyle = rg;
-      gctx.beginPath();
-      gctx.moveTo(rx - 30, 0); gctx.lineTo(rx + 42, 0);
-      gctx.lineTo(rx + 150, H); gctx.lineTo(rx + 20, H);
-      gctx.closePath(); gctx.fill();
-    }
-
-    // Drifting glacial strata waves
-    gctx.strokeStyle = "rgba(220,242,252,0.1)"; gctx.lineWidth = 1;
-    const offset = (scrollY * 0.4) % 130;
-    for (let y = -offset; y < H + 130; y += 130) {
-      gctx.beginPath(); gctx.moveTo(0, y);
-      gctx.bezierCurveTo(W * 0.3, y + 22, W * 0.65, y - 18, W, y + 8);
-      gctx.stroke();
-    }
-
-    // Live shimmering ice-fracture crack inside the Fracture Zone (~0.42–0.62 depth)
-    const fracA = 1 - Math.abs(p - 0.5) / 0.14;
-    if (fracA > 0.02) {
-      gctx.save();
-      gctx.globalAlpha = clamp(fracA, 0, 0.85);
-      gctx.strokeStyle = "#d9f4ff"; gctx.shadowColor = "#9dd4e8"; gctx.shadowBlur = 10; gctx.lineWidth = 1.6;
-      gctx.beginPath();
-      gctx.moveTo(W * 0.42, 0); gctx.lineTo(W * 0.46, H * 0.28);
-      gctx.lineTo(W * 0.53, H * 0.42); gctx.lineTo(W * 0.49, H * 0.68); gctx.lineTo(W * 0.56, H);
-      gctx.stroke();
-      gctx.beginPath(); gctx.moveTo(W * 0.53, H * 0.42); gctx.lineTo(W * 0.69, H * 0.52); gctx.stroke();
-      gctx.restore();
-    }
-
-    // Mouse-reactive trapped bubbles swirling away from cursor warmth!
-    for (const b of bubbles) {
-      const by = ((b.y - scrollY * b.speed * 0.9 - t * 0.000018) % 1 + 1) % 1;
-      const baseBx = b.x * W + Math.sin(t * 0.0009 + b.drift) * 16;
-      const baseBy = by * H;
-      const dx = baseBx + b.ox - mx, dy = baseBy + b.oy - my;
-      const d = Math.hypot(dx, dy);
-      if (d < 130 && d > 1) { b.ox += (dx / d) * 2.2; b.oy += (dy / d) * 2.2; }
-      b.ox *= 0.94; b.oy *= 0.94;
-      gctx.beginPath(); gctx.arc(baseBx + b.ox, baseBy + b.oy, b.r, 0, Math.PI * 2);
-      gctx.strokeStyle = `rgba(225,244,255,${b.a})`; gctx.lineWidth = 1; gctx.stroke();
-    }
-
-    // Thermal halo following cursor in the deep ice
-    if (p > 0.12 && mx > 0 && my > 0) {
-      const tg = gctx.createRadialGradient(mx, my, 4, mx, my, 140);
-      tg.addColorStop(0, "rgba(240,196,130,0.14)");
-      tg.addColorStop(1, "rgba(240,196,130,0)");
-      gctx.fillStyle = tg; gctx.beginPath(); gctx.arc(mx, my, 140, 0, Math.PI * 2); gctx.fill();
-    }
-
-    // Warm cabin-lamp rising embers near Bedrock!
-    if (p > 0.72) {
-      const ea = clamp((p - 0.72) / 0.2, 0, 1);
-      for (const em of embers) {
-        const ey = ((em.y - t * em.vy * 0.35) % 1 + 1) % 1;
-        const ex = em.x * W + Math.sin(t * 0.001 + em.p) * 28;
-        gctx.fillStyle = `rgba(240, 196, 130, ${ea * (0.25 + 0.45 * Math.sin(t * 0.003 + em.p))})`;
-        gctx.beginPath(); gctx.arc(ex, ey * H, em.r, 0, Math.PI * 2); gctx.fill();
-      }
-    }
-
-    const fg = p < 0.09 ? "#0e2433" : "#eaf4fa";
-    hud.style.setProperty("--hud-fg", fg);
-    gauge.style.setProperty("--hud-fg", fg);
-    $("#depth-fill").style.height = `${(p * 100).toFixed(1)}%`;
-    $("#depth-val").textContent = `${Math.round(p * 3200)} m`;
-    requestAnimationFrame(renderGlacier);
+  function syncFlakeCount() {
+    const tgt = PRESETS[windPreset].count;
+    while (flakes.length < tgt) flakes.push(makeFlake(true));
+    flakes.length = tgt;
   }
 
-  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  const layers = [...document.querySelectorAll("[data-layer]")];
-  const obs = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) $("#depth-layer").textContent = en.target.dataset.layer; }); }, { threshold: 0.4 });
-  layers.forEach((l) => obs.observe(l));
+  function drawRidge(yBase, amp, freq, shift, color, seed) {
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W + 24; x += 24) {
+      const n = Math.sin(x * freq + seed) * amp + Math.sin(x * freq * 2.1 + seed * 1.7) * (amp * 0.38);
+      ctx.lineTo(x, yBase + n + shift);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
 
+  function drawPines(yBase, count, scale, color, shiftX, shiftY) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < count; i++) {
+      const x = ((i / count) * (W + 240) - 120 + shiftX) % (W + 240) - 120;
+      const h = (38 + (i * 19 % 34)) * scale;
+      const w = h * 0.42;
+      const y = yBase + shiftY + Math.sin(i * 1.7) * 14;
+      ctx.beginPath(); ctx.moveTo(x, y - h); ctx.lineTo(x - w, y); ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x, y - h * 0.72); ctx.lineTo(x - w * 1.25, y + 6); ctx.lineTo(x + w * 1.25, y + 6); ctx.closePath(); ctx.fill();
+    }
+  }
+
+  let frameN = 0;
+  function render(t) {
+    frameN++;
+    const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const p = Math.max(0, Math.min(1, scrollY / maxS));
+    const dy = scrollY - lastY; lastY = scrollY;
+    scrollVel += (Math.max(-35, Math.min(35, dy)) - scrollVel) * 0.14;
+
+    const cfg = PRESETS[windPreset];
+    windTarget = ((pointerX - 0.5) * 2.8) * cfg.windMul + (windPreset === "blizzard" ? 2.2 : 0.25);
+    wind += (windTarget - wind) * 0.03;
+
+    // 1. Deep moonlit winter twilight sky
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#050a14");
+    sky.addColorStop(0.55, "#0b1a2d");
+    sky.addColorStop(1, "#18304a");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Twinkling stars
+    for (const s of stars) {
+      const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.0014 + s.p));
+      ctx.fillStyle = `rgba(225, 240, 255, ${a})`;
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H - p * 40, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 3. Soft haloed winter moon
+    const moonX = W * 0.78 - p * 80 + (pointerX - 0.5) * -18;
+    const moonY = H * 0.2 - p * 30;
+    const mg = ctx.createRadialGradient(moonX, moonY, 12, moonX, moonY, 210);
+    mg.addColorStop(0, "rgba(218, 238, 252, 0.34)");
+    mg.addColorStop(1, "rgba(218, 238, 252, 0)");
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(moonX, moonY, 210, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#eaf4fb"; ctx.beginPath(); ctx.arc(moonX, moonY, 34, 0, Math.PI * 2); ctx.fill();
+
+    // 4. Layered parallax alpine ridges
+    const px = (pointerX - 0.5) * -28;
+    drawRidge(H * 0.62, 58, 0.0038, -p * 30, "#102134", 1.2);
+    drawRidge(H * 0.71, 44, 0.0052, -p * 18, "#0c1826", 3.8);
+    drawPines(H * 0.78, 22, 0.85, "#08111c", px * 0.4, -p * 10);
+    drawRidge(H * 0.82, 26, 0.0044, 0, "#0d1a28", 5.5);
+
+    // 5. Glowing warm alpine cabin (brightens as you reach the contact footer!)
+    const cabX = W * 0.72 + px * 0.8;
+    const cabY = H * 0.82;
+    const warmth = 0.6 + p * 0.4 + 0.08 * Math.sin(t * 0.005);
+    // warm lamp halo reflected on snow
+    const lg = ctx.createRadialGradient(cabX, cabY - 6, 4, cabX, cabY - 6, 175 * warmth);
+    lg.addColorStop(0, `rgba(240, 190, 116, ${0.42 * warmth})`);
+    lg.addColorStop(1, "rgba(240, 190, 116, 0)");
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(cabX, cabY - 6, 175 * warmth, 0, Math.PI * 2); ctx.fill();
+
+    // cabin body + snow-dusted roof + chimney
+    ctx.fillStyle = "#12161e";
+    ctx.fillRect(cabX - 30, cabY - 26, 60, 34);
+    ctx.fillRect(cabX + 12, cabY - 52, 8, 18); // chimney
+    ctx.beginPath(); ctx.moveTo(cabX - 38, cabY - 24); ctx.lineTo(cabX, cabY - 52); ctx.lineTo(cabX + 38, cabY - 24); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#d8e9f5"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cabX - 37, cabY - 25); ctx.lineTo(cabX, cabY - 51); ctx.lineTo(cabX + 37, cabY - 25); ctx.stroke();
+    // glowing warm windows
+    ctx.fillStyle = `rgba(248, 206, 128, ${Math.min(1, warmth)})`;
+    ctx.fillRect(cabX - 18, cabY - 16, 13, 12);
+    ctx.fillRect(cabX + 5, cabY - 16, 13, 12);
+
+    // live chimney smoke drifting in the wind
+    if (frameN % 7 === 0) smoke.push({ x: cabX + 16, y: cabY - 54, r: 4, a: 0.28, vy: -0.7 - Math.random() * 0.4 });
+    for (let i = smoke.length - 1; i >= 0; i--) {
+      const sm = smoke[i];
+      sm.x += wind * 0.65 + 0.25; sm.y += sm.vy; sm.r += 0.22; sm.a -= 0.004;
+      if (sm.a <= 0) { smoke.splice(i, 1); continue; }
+      ctx.fillStyle = `rgba(205, 224, 240, ${sm.a})`;
+      ctx.beginPath(); ctx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Foreground snowy slope drift
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    ctx.lineTo(0, H * 0.87);
+    ctx.bezierCurveTo(W * 0.3, H * 0.82, W * 0.62, H * 0.9, W, H * 0.84);
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    const driftG = ctx.createLinearGradient(0, H * 0.82, 0, H);
+    driftG.addColorStop(0, "#1c3246");
+    driftG.addColorStop(1, "#0d1a26");
+    ctx.fillStyle = driftG; ctx.fill();
+
+    // 6. 3-Depth wind-blown snowfall responding to cursor wind + scroll speed!
+    for (const f of flakes) {
+      f.sway += f.swaySpd;
+      f.y += f.vy * cfg.speed - scrollVel * 0.12 * f.z;
+      f.x += Math.sin(f.sway) * 0.45 + wind * (0.6 + f.z * 1.15);
+      if (f.y > H + 20) Object.assign(f, makeFlake(false));
+      if (f.y < -30) { f.y = H + 12; }
+      if (f.x > W + 110) f.x = -90;
+      if (f.x < -110) f.x = W + 90;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(236, 246, 255, ${f.a})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  /* Controls */
+  document.querySelectorAll("[data-wind]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      windPreset = btn.dataset.wind;
+      document.querySelectorAll("[data-wind]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      syncFlakeCount();
+    })
+  );
+  addEventListener("pointermove", (e) => { pointerX = e.clientX / Math.max(1, innerWidth); }, { passive: true });
+  addEventListener("resize", resize);
+
+  /* Essays & Drawers */
   const fmtDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-  $("#essays").innerHTML = D.articles.map((a) => `<button type="button" class="bubble-card" data-art="${esc(a.id)}"><span>${fmtDate(a.date)} · ${a.read} min</span><b>${esc(a.title)}</b><small>Thaw essay →</small></button>`).join("");
+  $("#essays").innerHTML = D.articles
+    .map((a) => `<button type="button" class="e-card" data-art="${esc(a.id)}"><span>${fmtDate(a.date)} · ${a.read} min</span><b>${esc(a.title)}</b><small>Read essay →</small></button>`)
+    .join("");
   const scrim = $("#scrim"), ed = $("#essay-d"), rd = $("#rec-d");
   const closeAll = () => { scrim.hidden = true; ed.hidden = true; rd.hidden = true; document.body.style.overflow = ""; };
   $("#essays").addEventListener("click", (e) => {
@@ -202,9 +210,8 @@
   $("#rec-open").addEventListener("click", openRec); $("#rec-open-2").addEventListener("click", openRec);
   $("#ed-close").addEventListener("click", closeAll); $("#rd-close").addEventListener("click", closeAll);
   scrim.addEventListener("click", closeAll); addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
-  $("#rd-body").innerHTML = D.experience.map((j) => `<div class="rj"><h3>${esc(j.role)} — ${esc(j.org)}</h3><div class="mono" style="font-size:0.66rem;color:#9dd4e8">${esc(j.period)} · ${esc(j.place)}</div><ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`).join("");
+  $("#rd-body").innerHTML = D.experience.map((j) => `<div class="rj"><h3>${esc(j.role)} — ${esc(j.org)}</h3><div class="mono" style="font-size:0.66rem;color:#a9d5ea">${esc(j.period)} · ${esc(j.place)}</div><ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`).join("");
 
-  addEventListener("resize", resizeGlacier);
-  resizeGlacier();
-  requestAnimationFrame(renderGlacier);
+  resize();
+  requestAnimationFrame(render);
 })();
