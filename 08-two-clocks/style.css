@@ -80,3 +80,4 @@ a { color: inherit; }
 @media (max-width: 720px) {
   .scrubber__ticks span:nth-child(even) { display: none; }
 }
+

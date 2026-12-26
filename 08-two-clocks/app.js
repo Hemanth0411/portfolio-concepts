@@ -271,3 +271,4 @@
   setBeat(0);
   requestAnimationFrame(draw);
 })();
+
