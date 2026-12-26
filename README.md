@@ -7,7 +7,7 @@ Open `index.html` (or visit the live GitHub Pages gallery) to compare all 9 side
 ## Concepts
 
 ### Wave 3 — Personal Originals
-- **07 · Core Sample** (`07-core-sample/`) — Glacial ice physics: melt a frosted-glass pane with your cursor and drill through strata (`0 m → 3,200 m`) down to warm bedrock.
+- **07 · Winter Snowfall** (`07-core-sample/`) — Procedural moonlit alpine twilight canvas with parallax ridges, pines, glowing cabin with drifting chimney smoke, 3-depth cursor-steered snowfall, and `Calm / Snow / Blizzard` modes.
 - **08 · Two Clocks / Shift** (`08-two-clocks/`) — 24-hour astronomical dial reflecting a final-year 4-year BS CS alongside a full-time `15:00–23:00` shift, with interactive hour scrubber.
 - **09 · Four Names** (`09-four-names/`) — Built around four Sanskrit words from the public GitHub repos (`Nirmāṇa`, `Viśleṣaṇa`, `Pramāṇa`, `Lipi`): live Markdown-to-tree animation, interactive root-cause dependency graph, proof seals, and essay plates.
 
