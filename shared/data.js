@@ -174,7 +174,7 @@ window.PORTFOLIO_DATA = {
       officialTitle: "Official title: AI Engineer Intern. Full-time, salaried role (4 Aug 2025 – 1 May 2026).",
       tags: ["backend", "ai"],
       summary:
-        "Second engineer on a new two-person AI team. Backend work ran Python (FastAPI) and TypeScript (Cloudflare Workers) side by side, plus voice AI and automation across recruiting.",
+        "Second AI engineer hired by eTeam (while still in college), working exclusively on eTeam projects alongside a partner AI team. Backend work ran Python (FastAPI) and TypeScript (Cloudflare Workers) side by side, plus voice AI and automation across recruiting.",
       bullets: [
         "Built and maintained Python APIs with FastAPI, Swagger docs, and CI/CD across three environments.",
         "Extended a colleague's careers-page voice interview (ElevenLabs), live in four regions (US, India, APAC, EMEA) handling 30–200+ interviews a month. Built the multi-region layer, async rework, unified storage, routing, OTP auth, and LLM-generated screening reports tuned with Langfuse.",
@@ -250,7 +250,7 @@ window.PORTFOLIO_DATA = {
       reality:
         "The work was finding every place that quietly assumed one region and making instance a parameter. Async wasn't about throughput; it was about interrupted runs losing everything halfway through a chain of sequential calls.",
       body: [
-        "On a two-person team, I extended a colleague's careers-page web interview (ElevenLabs), taking it from one region to four (US, India, APAC, EMEA) handling 30–200+ interviews a month. I built the multi-region layer, async recovery pipeline, unified storage, routing, OTP auth, and LLM-generated screening reports tuned in Langfuse.",
+        "As the second AI engineer hired by eTeam (collaborating closely with the first hire and a partner AI team), I extended a colleague's careers-page web interview (ElevenLabs), taking it from one region to four (US, India, APAC, EMEA) handling 30–200+ interviews a month. I built the multi-region layer, async recovery pipeline, unified storage, routing, OTP auth, and LLM-generated screening reports tuned in Langfuse.",
         "Caching responsible records locally cut third-party API calls by ~30%. Separately, I also worked on eTeam's outbound phone screener on Telnyx (US only, 1,000+ calls a day), building its report pipeline and other parts — letting the company end a third-party screening contract.",
       ],
       facts: [

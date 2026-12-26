@@ -27,7 +27,7 @@
       bgInv: "#f3ede1",
       angle: 0.45,
       title: `One function.<br><em>Four time zones.</em>`,
-      body: "Second engineer on a two-person AI team. I took a careers-page voice interview (ElevenLabs) from one region to US, India, APAC & EMEA (30–200+/mo; ~30% fewer 3rd-party calls) — separate from a US-only phone screener running 1,000+ calls/day.",
+      body: "Second AI engineer hired by eTeam (while still in college), working exclusively on eTeam projects alongside a partner AI team. I took a careers-page voice interview (ElevenLabs) from one region to US, India, APAC & EMEA (30–200+/mo; ~30% fewer 3rd-party calls) — separate from a US-only phone screener running 1,000+ calls/day.",
       actions: [],
     },
     {
