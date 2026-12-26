@@ -64,6 +64,28 @@
   resizeDraft();
   requestAnimationFrame(drawDraft);
 
+  /* ---------- Custom CAD Reticle Cursor (desktop fine pointers) ---------- */
+  if (matchMedia("(pointer: fine)").matches) {
+    document.body.classList.add("has-cad-cursor");
+    const ret = document.createElement("div");
+    ret.className = "cad-cursor";
+    ret.innerHTML = `<span class="cad-cursor__ring"></span><span class="cad-cursor__h"></span><span class="cad-cursor__v"></span><span class="cad-cursor__dot"></span>`;
+    document.body.appendChild(ret);
+    let rx = -100, ry = -100, tx = -100, ty = -100;
+    addEventListener("pointermove", (e) => {
+      tx = e.clientX; ty = e.clientY;
+      ret.classList.toggle("is-hover", Boolean(e.target.closest("a, button, .dag-node--dual")));
+    }, { passive: true });
+    addEventListener("pointerleave", () => { ret.style.opacity = "0"; });
+    addEventListener("pointerenter", () => { ret.style.opacity = "1"; });
+    (function followCursor() {
+      rx += (tx - rx) * 0.28;
+      ry += (ty - ry) * 0.28;
+      ret.style.transform = `translate(${(rx - 13).toFixed(1)}px, ${(ry - 13).toFixed(1)}px)`;
+      requestAnimationFrame(followCursor);
+    })();
+  }
+
   /* ---------- Hero schematic toggle ---------- */
   function renderHeroDiagram(mode) {
     const svg =
