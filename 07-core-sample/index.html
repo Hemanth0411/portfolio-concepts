@@ -3,104 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hemanth Reddy Annem — Winter Night &amp; Snowfall (Concept 07)</title>
+  <title>Hemanth Reddy Annem — Winter Cinema (Concept 07)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Full-viewport living winter alpine canvas: twilight sky, moon, parallax ridges, glowing cabin & wind-blown snow -->
-  <canvas id="winter" aria-hidden="true"></canvas>
+  <!-- Fixed cinematic backdrop: crossfading real winter plates from repo/site + live fog + wind-blown snow -->
+  <div class="plates" aria-hidden="true">
+    <img src="../shared/img/hero.jpg" alt="" class="plate is-on" data-plate="0">
+    <img src="../shared/img/cabin.jpg" alt="" class="plate" data-plate="1">
+    <img src="../shared/img/ridge.jpg" alt="" class="plate" data-plate="2">
+    <img src="../shared/img/dawn.jpg" alt="" class="plate" data-plate="3">
+    <div class="vignette"></div>
+    <div class="fog"></div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
 
   <header class="hud">
-    <a class="brand" href="#top">
-      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>Hemanth Reddy Annem</span>
-    </a>
+    <a class="brand" href="#s0">H.R.A.</a>
     <div class="hud__right mono">
-      <div class="wind-seg" role="group" aria-label="Snowfall intensity">
+      <div class="seg" role="group" aria-label="Snowfall">
         <button type="button" data-wind="calm" aria-pressed="false">Calm</button>
-        <button type="button" data-wind="steady" aria-pressed="true">Snow</button>
-        <button type="button" data-wind="blizzard" aria-pressed="false">Blizzard</button>
+        <button type="button" data-wind="snow" aria-pressed="true">Snow</button>
+        <button type="button" data-wind="storm" aria-pressed="false">Storm</button>
       </div>
       <a href="../index.html" class="pill">← All 9</a>
       <button type="button" class="pill pill--warm" id="rec-open">Record</button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="beat beat--hero">
-      <div class="copy copy--center">
-        <p class="eyebrow mono">17.385° N · 78.486° E · Made in Hyderabad, where it never snows</p>
-        <h1 class="display">Quiet systems.<br><em>Built to hold the storm.</em></h1>
-        <p class="sub">Backend &amp; AI engineer owning AWS end to end — design, Terraform, pipelines, APIs, and applied AI. Move your cursor to bend the wind.</p>
-        <div class="cta-row">
-          <a href="#work" class="btn-warm">Walk the ridge ↓</a>
-          <a href="mailto:hemanthreddyannem@gmail.com" class="btn-ghost">hemanthreddyannem@gmail.com</a>
-        </div>
+  <main>
+    <section class="shot" id="s0" data-bg="0">
+      <div class="line">
+        <p class="eyebrow mono">Backend &amp; AI Engineer · Hyderabad, 17.385° N</p>
+        <h1>Hemanth<br><span>Reddy Annem.</span></h1>
+        <p class="lead">Made in Hyderabad, where it never snows. Move your cursor to turn the wind.</p>
       </div>
     </section>
 
-    <!-- Chapter 1 -->
-    <section class="beat" id="work">
-      <div class="copy">
-        <p class="eyebrow mono">01 · THE THROUGH-LINE</p>
-        <h2 class="h2">Turn what's hardcoded<br><em>into safe configuration.</em></h2>
-        <p class="sub">From region routing to policy rows to SQL grants — one calm habit applied seven separate times across two employers.</p>
+    <section class="shot" id="s1" data-bg="1">
+      <div class="line">
+        <p class="eyebrow mono">01 · Chryselys · Dev &amp; Staging</p>
+        <h2>Built the cabin<br><em>from scratch.</em></h2>
+        <p class="lead">Sole backend &amp; infra engineer: 99 Terraform files, 860 GB raw benchmark, 7.2B rows in one partition, 1,221/1,222 commits.</p>
       </div>
     </section>
 
-    <!-- Chapter 2 -->
-    <section class="beat beat--right">
-      <div class="copy">
-        <p class="eyebrow mono">02 · CHRYSELYS · DEV &amp; STAGING</p>
-        <h2 class="h2">860 GB raw.<br><em>7.2B rows, one partition.</em></h2>
-        <p class="sub">Sole backend &amp; infrastructure engineer building a pharma data platform from scratch on AWS: 99 Terraform files (~10,800 lines), 10-stage Spark/Athena pipeline, atomic DynamoDB leases, fail-closed Cognito RBAC. <strong>1,221 of 1,222</strong> backend commits mine.</p>
+    <section class="shot shot--right" id="s2" data-bg="2">
+      <div class="line">
+        <p class="eyebrow mono">02 · Measured on the ridge</p>
+        <h2>800 DPU beat 120.<br><em>13× faster. 2.4× cheaper.</em></h2>
+        <p class="lead">Fixed a 2-second S3 <code>503</code> burst, disproved a 10× sizing constant two ways, and kept voice AI running across 4 regions + 1,000+ US calls/day (2nd AI hire at eTeam, with partner AI team).</p>
       </div>
     </section>
 
-    <!-- Chapter 3 -->
-    <section class="beat">
-      <div class="copy">
-        <p class="eyebrow mono">03 · MEASURED IN THE COLD</p>
-        <h2 class="h2">800 DPU beat 120 DPU.<br><em>13× faster. 2.4× cheaper.</em></h2>
-        <p class="sub">Fixed a 2-second S3 <code>503 SlowDown</code> burst triggered by tiny files finishing too fast, and disproved a 10× sizing constant two independent ways (one table shrank to 0.25×).</p>
+    <section class="shot" id="s3" data-bg="2">
+      <div class="line line--wide">
+        <p class="eyebrow mono">03 · Notes from the cold side</p>
+        <h2>Three essays.<br><em>Mistakes left in.</em></h2>
+        <div class="essay-strip" id="essays"></div>
       </div>
     </section>
 
-    <!-- Chapter 4 -->
-    <section class="beat beat--right">
-      <div class="copy">
-        <p class="eyebrow mono">04 · ETEAM · 2ND AI HIRE</p>
-        <h2 class="h2">Two voice systems.<br><em>One shared discipline.</em></h2>
-        <p class="sub">2nd AI engineer hired by eTeam (while still in college), working exclusively on eTeam projects alongside a partner AI team. Web interview (ElevenLabs, 4 regions: <strong>30–200+/mo</strong>, ~30% fewer 3rd-party calls) + US-only Telnyx phone screener (<strong>1,000+ calls/day</strong>).</p>
-      </div>
-    </section>
-
-    <!-- Chapter 5: Essays -->
-    <section class="beat beat--center">
-      <div class="copy copy--wide">
-        <p class="eyebrow mono">05 · NOTES FROM THE QUIET SIDE</p>
-        <h2 class="h2">Honest writing on <em>mistakes &amp; AI.</em></h2>
-        <div class="essays" id="essays"></div>
-      </div>
-    </section>
-
-    <!-- Contact horizon beside the glowing cabin -->
-    <section class="beat beat--end" id="contact">
-      <div class="copy copy--center">
-        <p class="eyebrow mono">06 · CABIN LAMP ON · HYDERABAD</p>
-        <h2 class="display display--sm">Let's build something<br><em>worth keeping warm.</em></h2>
-        <p class="sub">Open to backend, cloud infrastructure &amp; applied AI roles. BS CS (4-year degree), Osmania University (2022–2026) — final year completed while working full time.</p>
-        <p class="mail-line"><a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com ↗</a></p>
-        <div class="links mono">
-          <a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <button type="button" id="rec-open-2">Full record</button>
-          <a href="../index.html">← All 9 concepts</a>
-        </div>
+    <section class="shot shot--center" id="s4" data-bg="3">
+      <div class="line">
+        <p class="eyebrow mono">04 · First light · Hyderabad</p>
+        <h2 class="big-end">Let's build<br><span>something</span><br>that holds.</h2>
+        <p class="mail"><a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com ↗</a></p>
+        <p class="links mono"><a href="https://github.com/Hemanth0411" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/hemanth-reddy-annem" target="_blank" rel="noopener">LinkedIn</a> · <button type="button" id="rec-open-2">Full record</button></p>
       </div>
     </section>
   </main>
