@@ -16,12 +16,12 @@
   let raceStart = performance.now();
   let mouse = { x: -999, y: -999, active: false };
 
-  // 260 crisp representative blocks colored by real work categories
+  // 1,221 real-proportion blocks matching verified public footprint!
   const GROUPS = [
-    { name: "Pharma platform backend (1,221 commits)", color: "#204ce5", count: 104 },
-    { name: "Scale benchmark · 860 GB / 7.2B rows", color: "#e25b2d", count: 60 },
-    { name: "Voice AI · 4 web regions + US screener", color: "#0f7a5a", count: 52 },
-    { name: "Access automation · Cost dashboard (140/141)", color: "#13231d", count: 44 },
+    { name: "Pharma platform backend (1,221 commits)", color: "#204ce5", count: 610 },
+    { name: "Scale benchmark · 860 GB / 7.2B rows", color: "#e25b2d", count: 240 },
+    { name: "Voice AI · 4 web regions + US screener", color: "#0f7a5a", count: 201 },
+    { name: "Access automation · Cost dashboard (140/141)", color: "#13231d", count: 170 },
   ];
 
   const tiles = [];
@@ -34,8 +34,8 @@
         x: Math.random() * innerWidth,
         y: Math.random() * innerHeight,
         tx: 0, ty: 0,
-        size: 7 + Math.random() * 5,
-        tsize: 9,
+        size: 3.5 + Math.random() * 2.5,
+        tsize: 4.5,
         ang: 0, tang: 0,
         seed: Math.random() * Math.PI * 2,
         vx: 0, vy: 0,
@@ -64,79 +64,74 @@
       tiles.forEach((p) => {
         p.tx = p.sx * (W - 40) + 20 + Math.sin(t * 0.0007 + p.seed) * 18;
         p.ty = p.sy * (H - 40) + 20 + Math.cos(t * 0.0006 + p.seed) * 18;
-        p.tsize = 7 + (Math.sin(p.seed) + 1) * 3;
+        p.tsize = 3.2 + (Math.sin(p.seed) + 1) * 1.4;
         p.tang = Math.sin(t * 0.0005 + p.seed) * 0.25;
         p.color = p.baseColor;
       });
     } else if (scene === "skew") {
-      // Neat partition grid on left, with ONE blazing hot-key orange column piling up!
-      const cols = 16;
-      const cell = Math.min(20, (W * 0.44) / cols);
+      const cols = 32;
+      const cell = Math.min(11, (W * 0.44) / cols);
       const ox = cxLeft - (cols * cell) / 2;
       const oy = cy - 120;
       tiles.forEach((p, i) => {
-        const isHot = i < 74;
+        const isHot = i < 360;
         if (isHot) {
-          const stackX = ox + cols * cell * 0.52 + ((i % 3) - 1) * (cell * 0.92);
+          const stackX = ox + cols * cell * 0.52 + ((i % 7) - 3) * (cell * 0.85);
           p.tx = stackX;
-          p.ty = cy + 165 - Math.floor(i / 3) * (cell * 0.62);
+          p.ty = cy + 165 - Math.floor(i / 7) * (cell * 0.6);
           p.color = "#e25b2d";
-          p.tsize = cell * 0.76;
+          p.tsize = cell * 0.72;
         } else {
-          const k = i - 74;
+          const k = i - 360;
           p.tx = ox + (k % cols) * cell;
           p.ty = oy + Math.floor(k / cols) * cell * 0.92;
           p.color = "#204ce5";
-          p.tsize = cell * 0.58;
+          p.tsize = cell * 0.52;
         }
         p.tang = 0;
       });
     } else if (scene === "burst") {
-      // Tiny chaotic confetti hammering top line vs calm wide coalesced bars
       tiles.forEach((p, i) => {
         if (burstMode === "chaos") {
           const wave = Math.sin(t * 0.006 + i * 0.4);
           p.tx = cxRight - Math.min(260, W * 0.25) + (i / N) * Math.min(520, W * 0.5);
           p.ty = cy - 110 + (wave > 0.2 ? -Math.abs(wave) * 95 : Math.abs(Math.sin(t * 0.003 + p.seed)) * 180);
-          p.tsize = 5.5;
+          p.tsize = 3.2;
           p.color = p.ty < cy - 135 ? "#e25b2d" : "#13231d";
           p.tang = wave * 0.8;
         } else {
-          const row = i % 10;
-          const col = Math.floor(i / 10);
+          const row = i % 22;
+          const col = Math.floor(i / 22);
           const span = Math.min(480, W * 0.45);
-          p.tx = cxRight - span / 2 + (col / 25) * span;
-          p.ty = cy + 110 - row * 16;
-          p.tsize = 12;
+          p.tx = cxRight - span / 2 + (col / 55) * span;
+          p.ty = cy + 110 - row * 8;
+          p.tsize = 5.4;
           p.color = "#0f7a5a";
           p.tang = 0;
         }
       });
     } else if (scene === "regions") {
-      // 4 symmetrical region columns sharing ONE cobalt spine
       const labels = 4;
       const baseW = Math.min(420, W * 0.44);
       const startX = cxLeft - baseW / 2;
       tiles.forEach((p, i) => {
-        if (i < 40) {
-          // shared central config spine
-          p.tx = cxLeft;
-          p.ty = cy - 150 + (i / 39) * 300;
+        if (i < 160) {
+          p.tx = cxLeft + ((i % 4) - 1.5) * 6;
+          p.ty = cy - 150 + Math.floor(i / 4) * 7.5;
           p.color = "#204ce5";
-          p.tsize = 10;
+          p.tsize = 4.6;
         } else {
-          const k = i - 40;
+          const k = i - 160;
           const col = k % labels;
           const idx = Math.floor(k / labels);
-          p.tx = startX + col * (baseW / 3);
-          p.ty = cy - 120 + (idx % 12) * 20 + Math.sin(t * 0.002 + col) * 4;
+          p.tx = startX + col * (baseW / 3) + ((idx % 5) - 2) * 7;
+          p.ty = cy - 120 + (Math.floor(idx / 5) % 24) * 10 + Math.sin(t * 0.002 + col) * 4;
           p.color = "#0f7a5a";
-          p.tsize = 8.5;
+          p.tsize = 4.2;
         }
         p.tang = 0;
       });
     } else if (scene === "race") {
-      // 800 DPU zooms to finish 13x faster while 120 DPU drags slowly!
       const elapsed = ((t - raceStart) % 7000) / 1000;
       const p800 = Math.min(1, elapsed / 0.55);
       const p120 = Math.min(1, elapsed / 7.0);
@@ -146,43 +141,40 @@
         const fastLane = i < N / 2;
         const k = fastLane ? i : i - N / 2;
         const prog = fastLane ? p800 : p120;
-        p.tx = x0 + prog * len - (k % 26) * 5;
-        p.ty = (fastLane ? cy - 70 : cy + 70) + (Math.floor(k / 26) - 2) * 10;
-        p.tsize = 7.5;
+        p.tx = x0 + prog * len - (k % 80) * 2.2;
+        p.ty = (fastLane ? cy - 70 : cy + 70) + (Math.floor(k / 80) - 3.5) * 7;
+        p.tsize = 3.8;
         p.color = fastLane ? "#0f7a5a" : "#e25b2d";
         p.tang = 0;
       });
     } else if (scene === "policy") {
-      // Gate grid flipping orange -> emerald live with zero deploy
-      const cols = 13;
-      const gap = Math.min(26, (W * 0.42) / cols);
+      const cols = 30;
+      const gap = Math.min(13, (W * 0.42) / cols);
       const ox = cxLeft - (cols * gap) / 2;
       const oy = cy - 160;
       tiles.forEach((p, i) => {
         p.tx = ox + (i % cols) * gap;
         p.ty = oy + Math.floor(i / cols) * gap;
         const openRow = policyOpen && i % 3 === 0;
-        p.color = openRow ? "#0f7a5a" : i < 110 ? "#e25b2d" : "#13231d";
-        p.tsize = openRow ? gap * 0.72 : gap * 0.54;
+        p.color = openRow ? "#0f7a5a" : i < 540 ? "#e25b2d" : "#13231d";
+        p.tsize = openRow ? gap * 0.68 : gap * 0.52;
         p.tang = openRow ? 0.785 : 0;
       });
     } else if (scene === "essays") {
-      // Calm horizon framing the 3 essays
       tiles.forEach((p, i) => {
         p.tx = (i / N) * W;
-        p.ty = H * 0.84 + Math.sin(t * 0.001 + i * 0.12) * 14;
-        p.tsize = 5;
+        p.ty = H * 0.86 + Math.sin(t * 0.001 + i * 0.06) * 14;
+        p.tsize = 2.8;
         p.color = i % 5 === 0 ? "#e25b2d" : "#204ce5";
         p.tang = 0;
       });
     } else if (scene === "ring") {
-      // Crackathon 24-hour clock ring framing the contact card
       const r = Math.min(W, H) * 0.42;
       tiles.forEach((p, i) => {
         const a = (i / N) * Math.PI * 2 + t * 0.00018;
-        p.tx = W / 2 + Math.cos(a) * r;
-        p.ty = H / 2 + Math.sin(a) * r;
-        p.tsize = 7;
+        p.tx = W / 2 + Math.cos(a) * r + Math.sin(i * 1.3) * 8;
+        p.ty = H / 2 + Math.sin(a) * r + Math.cos(i * 1.3) * 8;
+        p.tsize = 3.2;
         p.color = i % 12 === 0 ? "#e25b2d" : i % 3 === 0 ? "#204ce5" : "#0f7a5a";
         p.tang = a;
       });

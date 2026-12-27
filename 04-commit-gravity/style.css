@@ -86,15 +86,16 @@ code { font: 500 0.88em var(--f-mono); background: rgba(19,35,29,0.08); padding:
 .beat--center { justify-content: center; text-align: center; }
 
 .beat__card {
-  pointer-events: auto; max-width: 470px; padding: clamp(22px, 3vw, 34px);
-  background: rgba(233, 239, 230, 0.84);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(19, 35, 29, 0.14); border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(19, 35, 29, 0.08);
+  pointer-events: auto; max-width: 460px; padding: clamp(16px, 2vw, 24px) 0;
+  background: transparent;
+  border: 0; border-radius: 0; box-shadow: none;
 }
 .beat__card--hero { max-width: 560px; }
 .beat__card--wide { max-width: 720px; width: 100%; }
 .beat__card--center { max-width: 620px; }
+@media (max-width: 820px) {
+  .beat__card { background: rgba(233,239,230,0.88); padding: 18px; border-radius: 12px; }
+}
 
 .eyebrow { margin: 0 0 12px; font-size: 0.68rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cobalt); font-weight: 500; }
 .display {
