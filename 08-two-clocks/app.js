@@ -193,6 +193,97 @@
     ctx.stroke();
     ctx.globalAlpha = 1;
 
+    // Center watch-crystal inner diorama clip — EVERY HOUR renders a bespoke animated scene!
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.64, 0, Math.PI * 2);
+    ctx.clip();
+    const s = R * 0.64;
+    const nowSec = performance.now() / 1000;
+    const sceneIdx = Math.min(BEATS.length - 1, Math.round(fIdx));
+
+    if (sceneIdx === 0) {
+      // 09:00 — College desk + steaming chai + stacked textbooks
+      ctx.fillStyle = "rgba(255,248,236,0.5)"; ctx.fillRect(-s, -s, s * 2, s * 2);
+      ctx.fillStyle = "#5c4334"; ctx.fillRect(-s, s * 0.35, s * 2, s * 0.7);
+      ctx.fillStyle = "#b8562b"; ctx.fillRect(-s * 0.56, s * 0.14, s * 0.66, s * 0.21);
+      ctx.fillStyle = "#2b4d66"; ctx.fillRect(-s * 0.5, -s * 0.04, s * 0.56, s * 0.18);
+      // chai glass + steam
+      ctx.fillStyle = "#c0824a"; ctx.fillRect(s * 0.22, s * 0.04, s * 0.28, s * 0.31);
+      ctx.strokeStyle = "#1d1a16"; ctx.lineWidth = 2; ctx.strokeRect(s * 0.21, -s * 0.08, s * 0.3, s * 0.43);
+      for (let k = 0; k < 3; k++) {
+        const u = (nowSec * 0.45 + k / 3) % 1;
+        ctx.fillStyle = `rgba(29,26,22,${0.25 * (1 - u)})`;
+        ctx.beginPath(); ctx.arc(s * 0.36 + Math.sin(u * 6 + k) * 6, -s * 0.14 - u * s * 0.42, 4 + u * 8, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (sceneIdx === 1) {
+      // 15:00 — Spinning 4-region voice globe with live pulses!
+      ctx.fillStyle = "rgba(255,242,220,0.45)"; ctx.fillRect(-s, -s, s * 2, s * 2);
+      ctx.strokeStyle = "#a84420"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.58, 0, Math.PI * 2); ctx.stroke();
+      for (let k = 0; k < 3; k++) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, Math.max(4, Math.abs(Math.cos(nowSec * 0.7 + k * 1.05)) * s * 0.58), s * 0.58, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ["US", "IN", "AP", "EM"].forEach((lbl, k) => {
+        const a = nowSec * 0.45 + k * Math.PI / 2;
+        ctx.fillStyle = "#1d1a16"; ctx.beginPath(); ctx.arc(Math.cos(a) * s * 0.58, Math.sin(a) * s * 0.25, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.fillText(lbl, Math.cos(a) * s * 0.74 - 6, Math.sin(a) * s * 0.34);
+      });
+    } else if (sceneIdx === 2) {
+      // 18:30 — Dual Python / TypeScript lit edge towers
+      ctx.fillStyle = "rgba(18,28,48,0.65)"; ctx.fillRect(-s, -s, s * 2, s * 2);
+      [[-0.45, "#f0b464"], [0.05, "#7ac7e0"]].forEach(([ox, c], ti) => {
+        ctx.fillStyle = "#111b2e"; ctx.fillRect(ox * s, -s * 0.42, s * 0.4, s * 0.9);
+        for (let r = 0; r < 5; r++) {
+          ctx.fillStyle = Math.sin(nowSec * 4 + r + ti * 2) > -0.2 ? c : "#26344f";
+          ctx.fillRect(ox * s + 8, -s * 0.32 + r * s * 0.14, s * 0.4 - 16, 6);
+        }
+      });
+    } else if (sceneIdx === 3) {
+      // 21:00 — Humming 860 GB data rack with streaming bars
+      ctx.fillStyle = "rgba(12,18,34,0.75)"; ctx.fillRect(-s, -s, s * 2, s * 2);
+      for (let r = 0; r < 6; r++) {
+        const w = (0.3 + 0.55 * (0.5 + 0.5 * Math.sin(nowSec * 2 + r * 1.1))) * s * 1.2;
+        ctx.fillStyle = r === 2 ? "#e8a856" : "#4b7c9c";
+        ctx.fillRect(-s * 0.6, -s * 0.46 + r * s * 0.17, w, s * 0.1);
+      }
+    } else if (sceneIdx === 4) {
+      // 23:00 — Dual 13× spinning turbine vs slow 120 DPU
+      ctx.fillStyle = "rgba(10,16,24,0.8)"; ctx.fillRect(-s, -s, s * 2, s * 2);
+      [[-0.36, 0.8, "#de5d43", s * 0.24], [0.32, 5.2, "#7fd1a6", s * 0.34]].forEach(([ox, spd, c, rad]) => {
+        ctx.save(); ctx.translate(ox * s, 0); ctx.rotate(nowSec * spd);
+        ctx.strokeStyle = c; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
+        for (let k = 0; k < 5; k++) { ctx.rotate(Math.PI * 2 / 5); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -rad); ctx.stroke(); }
+        ctx.restore();
+      });
+    } else if (sceneIdx === 5) {
+      // 02:00 — Crackathon stage lights + bouncing 200+ heads!
+      ctx.fillStyle = "#0a0d16"; ctx.fillRect(-s, -s, s * 2, s * 2);
+      ctx.fillStyle = "rgba(240,180,100,0.2)";
+      ctx.beginPath(); ctx.moveTo(0, -s * 0.55); ctx.lineTo(-s * 0.7, s * 0.6); ctx.lineTo(s * 0.7, s * 0.6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#f0b464"; ctx.fillRect(-s * 0.36, -s * 0.56, s * 0.72, 10);
+      for (let k = 0; k < 18; k++) {
+        const bx = -s * 0.68 + (k / 17) * s * 1.36;
+        const by = s * 0.38 - Math.abs(Math.sin(nowSec * 4.2 + k * 0.9)) * 14;
+        ctx.fillStyle = k % 3 === 0 ? "#f0b464" : "#8ea4c8";
+        ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(bx - 5, by + 6, 10, 20);
+      }
+    } else {
+      // 06:00 — Dawn sun rising behind an open cream notebook!
+      ctx.fillStyle = "rgba(245,222,190,0.55)"; ctx.fillRect(-s, -s, s * 2, s * 2);
+      ctx.fillStyle = "#e88b52";
+      ctx.beginPath(); ctx.arc(0, s * 0.1 - Math.sin(nowSec * 0.6) * 6, s * 0.34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fffaf0"; ctx.fillRect(-s * 0.48, s * 0.14, s * 0.96, s * 0.48);
+      ctx.strokeStyle = "#b8562b"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, s * 0.14); ctx.lineTo(0, s * 0.62); ctx.stroke();
+    }
+    ctx.restore();
+
     // Sweeping 24-hour clock hand driven directly by scroll/scrub
     const handAngle = (lerp(9, 30, smoothP) / 24) * Math.PI * 2 - Math.PI / 2;
     ctx.beginPath();
