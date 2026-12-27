@@ -7,19 +7,19 @@ Open `index.html` (or visit the live GitHub Pages gallery) to compare all 9 side
 ## Concepts
 
 ### Wave 3 — Personal Originals
-- **07 · Winter Snowfall** (`07-core-sample/`) — Procedural moonlit alpine twilight canvas with parallax ridges, pines, glowing cabin with drifting chimney smoke, 3-depth cursor-steered snowfall, and `Calm / Snow / Blizzard` modes.
-- **08 · Two Clocks / Shift** (`08-two-clocks/`) — 24-hour astronomical dial reflecting a final-year 4-year BS CS alongside a full-time `15:00–23:00` shift, with interactive hour scrubber.
+- **07 · Winter Cinema** (`07-core-sample/`) — Full-bleed crossfading winter photography from `repo/site/` (`hero → cabin → ridge → dawn`), Ken Burns parallax, drifting fog, and cursor-steered 3-depth snowfall (`Calm / Snow / Storm`).
+- **08 · Two Clocks / Shift** (`08-two-clocks/`) — 24-hour astronomical dial with bespoke animated mini-scenes clipped inside the watch crystal for every hour (chai desk → 4-region globe → dual edge towers → 860 GB rack → 13× turbines → Crackathon stage → dawn notebook).
 - **09 · Four Names** (`09-four-names/`) — Built around four Sanskrit words from the public GitHub repos (`Nirmāṇa`, `Viśleṣaṇa`, `Pramāṇa`, `Lipi`): live Markdown-to-tree animation, interactive root-cause dependency graph, proof seals, and essay plates.
 
 ### Wave 2 — Experimental / Auteur
-- **04 · Commit Gravity** (`04-commit-gravity/`) — Living canvas of 260 work-footprint blocks morphing across 8 scroll scenes (skew, `503` burst vs calm, 4-region spine, `13×` race, zero-deploy rule flip, essay horizon, Crackathon ring).
+- **04 · Commit Gravity** (`04-commit-gravity/`) — Bare-ground living canvas of 1,221 real-proportion blocks (zero card clutter) morphing across 8 scenes (skew, `503` burst vs calm, 4-region spine, `13×` race, zero-deploy rule flip, essay horizon, Crackathon ring).
 - **05 · Constraints Cinema** (`05-constraints/`) — Sticky `100svh` isometric architectural diorama gliding from plum night to terracotta dawn, with golden kintsugi seams linked to essays.
 - **06 · DISPATCH Zine** (`06-dispatch/`) — Bold newsprint zine with an interactive FM signal-tuner dial, wave canvas, kinetic ticker, flickable 5-card story deck, and an honest scoreboard.
 
 ### Wave 1 — Structured Editions
-- **01 · Field Ledger** (`01-field-ledger/`) — Warm archival paper, Tufte margin citations, red-pencil Assumption → Proof toggles, `Prose / YAML` switch, and built-in essay reader.
-- **02 · Parameterized Blueprint** (`02-blueprint/`) — Anodized slate drafting sheet with abstracted dual-engine DAG pattern (`Spark ⇄ Athena`), multi-region config switcher, policy-as-data demo, and SQL grant scoper.
-- **03 · Scale Bench** (`03-scale-bench/`) — Matte graphite instrument bench with S3 `503` burst-rate slider, `800` vs `120` DPU verified ratio meters, sparse-series anomaly plot, debug loop detents, and `⌘K` / `/` command palette.
+- **01 · 1,221 and 1** (`01-field-ledger/`) — Deadpan commit theater starring 1 pokeable blinking red `.gitignore` commit character vs 1,221 real commits sampled into a heap, skewed pillar, rub-to-coalesce `503` storm, rubber-banding `10× → 1.0×` ruler, snoring salted fish (*xiányú*), 200+ Crackathon crowd, and `"bye."`.
+- **02 · Parameterized Blueprint** (`02-blueprint/`) — Anodized slate drafting sheet with custom CAD reticle cursor, live packet-flow abstracted DAG pattern (`Spark ⇄ Athena`), multi-region config switcher, policy-as-data demo, and SQL grant scoper.
+- **03 · The Machine Room** (`03-scale-bench/`) — 2.39:1 widescreen animated cinema with film grain: 9 hand-drawn shots locked around one unmoving center system box (server window → 860 GB crate → shaking `503` valve → dual `13×` rotors → interactive brass vault latch → 4-region windows → sweeping radar → steaming chai + crossed-out schema → open doorway).
 
 ## Content & privacy notes
 
