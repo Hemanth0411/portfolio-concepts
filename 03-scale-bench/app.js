@@ -1,254 +1,261 @@
 (() => {
   const D = window.PORTFOLIO_DATA;
   const $ = (s, r = document) => r.querySelector(s);
-  const esc = (s) =>
-    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- LIVE BENCH PHOSPHOR OSCILLOSCOPE BACKGROUND (reacts to scroll velocity!) ---------- */
-  const bgScope = document.createElement("canvas");
-  bgScope.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.42;";
-  bgScope.setAttribute("aria-hidden", "true");
-  document.body.prepend(bgScope);
-  document.querySelector("main").style.position = "relative";
-  document.querySelector("main").style.zIndex = "1";
-  const bctx = bgScope.getContext("2d");
-  let bW = 0, bH = 0, lastSY = scrollY, scrollVel = 0, bPhase = 0;
-  function resizeBg() {
-    bW = innerWidth; bH = innerHeight;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    bgScope.width = bW * dpr; bgScope.height = bH * dpr;
-    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function drawBg() {
-    const dy = Math.abs(scrollY - lastSY);
-    lastSY = scrollY;
-    scrollVel += (Math.min(40, dy) - scrollVel) * 0.14;
-    bPhase += 0.025 + scrollVel * 0.004;
-    bctx.clearRect(0, 0, bW, bH);
-    const amp = 8 + scrollVel * 1.1;
-    bctx.strokeStyle = scrollVel > 12 ? "rgba(233,160,76,0.22)" : "rgba(127,209,166,0.16)";
-    bctx.lineWidth = 1.4;
-    bctx.beginPath();
-    for (let x = 0; x <= bW; x += 6) {
-      const y = bH * 0.52 + Math.sin(x * 0.008 + bPhase) * amp + Math.sin(x * 0.021 - bPhase * 1.3) * (amp * 0.35);
-      x === 0 ? bctx.moveTo(x, y) : bctx.lineTo(x, y);
-    }
-    bctx.stroke();
-    requestAnimationFrame(drawBg);
-  }
-  addEventListener("resize", resizeBg);
-  resizeBg();
-  requestAnimationFrame(drawBg);
+  /* 9 widescreen hand-drawn engineering shots locked around ONE unmoving square system frame */
+  const TAU = Math.PI * 2;
+  const rn = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+  const NOISE = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 180;
+    const g = c.getContext("2d"), d = g.createImageData(180, 180);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = 24; }
+    g.putImageData(d, 0, 0); return c;
+  })();
 
-  /* ---------- Hero Gauges with smooth count-up ---------- */
-  $("#gauges").innerHTML = D.stats
-    .map(
-      (s) => `
-      <div class="gauge">
-        <div class="gauge__val"><b data-gval="${esc(s.value)}">${esc(s.value)}</b>${s.unit ? `<span>${esc(s.unit)}</span>` : ""}</div>
-        <p class="gauge__lbl">${esc(s.label)}</p>
-        <p class="gauge__cite">${esc(s.citation)}</p>
-      </div>`
-    )
-    .join("");
-  document.querySelectorAll("[data-gval]").forEach((el) => {
-    const raw = el.dataset.gval;
-    const m = raw.match(/[\d,.]+/);
-    if (!m) return;
-    const pre = raw.slice(0, m.index);
-    const num = m[0];
-    const hasComma = num.includes(",");
-    const dec = num.includes(".") ? num.split(".")[1].length : 0;
-    const tgt = parseFloat(num.replace(/,/g, ""));
-    const t0 = performance.now();
-    (function roll(now) {
-      const p = Math.min(1, (now - t0) / 1000);
-      const v = tgt * (1 - Math.pow(1 - p, 3));
-      el.textContent = pre + (hasComma ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec));
-      p < 1 ? requestAnimationFrame(roll) : (el.textContent = raw);
-    })(t0);
-  });
-
-  /* ---------- Exhibit 01: LIVE ROLLING S3 503 OSCILLOSCOPE ---------- */
-  let s3Slots = 240, s3Mode = "inherited";
-  const barHistory = Array.from({ length: 24 }, () => 30);
-  let tickCount = 0;
-
-  function updateS3Text() {
-    $("#s3-slots-val").textContent = String(s3Slots);
-    const dur = s3Mode === "inherited" ? 2 : 18;
-    const rawRate = s3Slots / dur;
-    const throttled = rawRate > 65;
-    $("#s3-rate-readout").textContent = `LIVE BURST: ${Math.round(rawRate)} commits/s (${dur}s avg task)`;
-    const led = $("#s3-led");
-    led.textContent = throttled ? "503 SLOWDOWN · THROTTLED" : "OK · WITHIN LIMIT";
-    led.className = `status-pill ${throttled ? "status-pill--vermilion" : "status-pill--sage"}`;
-    $("#s3-verdict").innerHTML = throttled
-      ? `<span style="color:var(--vermilion)">Commit burst exceeded safe prefix window.</span> Fix: decouple output partition count from shuffle sizing — don't shrink the cluster blindly.`
-      : `<span style="color:var(--sage)">Commit rate stays calm.</span> ${s3Mode === "coalesced" ? "Explicit write sizing keeps files meaningful even on a large cluster." : "Small cluster stayed under threshold — masking the latent bug until scale-up."}`;
-  }
-
-  function stepS3Scope() {
-    const dur = s3Mode === "inherited" ? 2 : 18;
-    const rawRate = s3Slots / dur;
-    const basePct = Math.min(96, (rawRate / 120) * 92);
-    tickCount++;
-    if (tickCount % 5 === 0) {
-      const jitter = s3Mode === "inherited" ? (Math.random() - 0.35) * 28 : (Math.random() - 0.5) * 6;
-      const next = Math.max(7, Math.min(100, basePct + jitter));
-      barHistory.shift();
-      barHistory.push(next);
-      const barsHtml = barHistory
-        .map((h) => {
-          const hot = h > 54;
-          const c = hot ? "var(--vermilion)" : s3Mode === "coalesced" ? "var(--sage)" : "var(--amber)";
-          return `<div class="bar-item" style="height:${Math.round(h)}%;background:${c};opacity:${hot ? 0.96 : 0.84}"></div>`;
-        })
-        .join("");
-      $("#s3-bars").innerHTML = `<div class="scope__threshold mono"><span>503 SLOWDOWN THRESHOLD</span></div>` + barsHtml;
-    }
-    requestAnimationFrame(stepS3Scope);
-  }
-  $("#s3-slots").addEventListener("input", (e) => { s3Slots = Number(e.target.value); updateS3Text(); });
-  document.querySelectorAll("[data-s3-mode]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      s3Mode = btn.dataset.s3Mode;
-      document.querySelectorAll("[data-s3-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      updateS3Text();
-    })
-  );
-  updateS3Text();
-  requestAnimationFrame(stepS3Scope);
-
-  /* ---------- Exhibit 02: 800 DPU vs 120 DPU Ratio ---------- */
-  const DPU_DATA = {
-    120: { durPct: 100, durLabel: "13× slower (baseline 120 DPU)", costPct: 100, costLabel: "2.4× higher compute cost", color: "var(--vermilion)", note: "Cutting workers stretched wall time 13× — making the run 2.4× more expensive overall." },
-    800: { durPct: 8, durLabel: "1× (13× faster than 120 DPU)", costPct: 42, costLabel: "1× (2.4× cheaper than 120 DPU)", color: "var(--sage)", note: "Verified on identical work. Scale UP and fix write file sizing — don't starve Spark of workers." },
-  };
-  function renderDpu(key) {
-    const d = DPU_DATA[key];
-    $("#dpu-meters").innerHTML = `
-      <div class="meter"><label><span>WALL DURATION</span><span style="color:${d.color}">${d.durLabel}</span></label><div class="meter__track"><div class="meter__fill" style="width:${d.durPct}%;background:${d.color}"></div></div></div>
-      <div class="meter"><label><span>RELATIVE COMPUTE COST</span><span style="color:${d.color}">${d.costLabel}</span></label><div class="meter__track"><div class="meter__fill" style="width:${d.costPct}%;background:${d.color}"></div></div></div>`;
-    $("#dpu-note").textContent = d.note;
-  }
-  document.querySelectorAll("[data-dpu]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-dpu]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      renderDpu(btn.dataset.dpu);
-    })
-  );
-  renderDpu("800");
-
-  /* ---------- Exhibit 03: Animated Sparse-Series Detector ---------- */
-  const SERIES = [0, 0, 12, 0, 0, 10, 0, 0, 14, 0, 0, 11, 0, 0, 96, 98, 92];
-  function renderAnom(mode) {
-    const w = 380, h = 140, padX = 16, padY = 18;
-    const stepX = (w - padX * 2) / (SERIES.length - 1);
-    const yOf = (v) => h - padY - (v / 105) * (h - padY * 2);
-    const medianVal = mode === "all" ? 0 : 11.5;
-    const threshVal = mode === "all" ? 2 : 34;
-
-    const bars = SERIES.map((v, i) => {
-      const x = padX + i * stepX;
-      const isJump = v > 80;
-      const bh = (v / 105) * (h - padY * 2);
-      const fill = isJump && mode === "active" ? "#de5d43" : isJump ? "#e9a04c" : "#4a534c";
-      return `<rect x="${x - 5}" y="${h - padY - bh}" width="10" height="${Math.max(2, bh)}" rx="1.5" fill="${fill}">
-        <animate attributeName="height" from="0" to="${Math.max(2, bh)}" dur="0.45s" fill="freeze"/>
-        <animate attributeName="y" from="${h - padY}" to="${h - padY - bh}" dur="0.45s" fill="freeze"/>
-      </rect>`;
-    }).join("");
-
-    const medY = yOf(medianVal), thY = yOf(threshVal);
-    $("#anom-svg").innerHTML = `
-      <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(236,233,225,0.2)"/>
-      ${bars}
-      <line x1="${padX}" y1="${medY}" x2="${w - padX}" y2="${medY}" stroke="#7fd1a6" stroke-width="1.5" stroke-dasharray="4 3">
-        <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.4s" repeatCount="indefinite"/>
-      </line>
-      ${mode === "active"
-        ? `<line x1="${padX}" y1="${thY}" x2="${w - padX}" y2="${thY}" stroke="#e9a04c" stroke-width="1.2" stroke-dasharray="2 2"/>
-           <text x="${padX + 2}" y="${thY - 5}" fill="#e9a04c" font-family="JetBrains Mono" font-size="8.5">alert threshold (active-day MAD)</text>
-           <circle cx="${padX + 14 * stepX}" cy="${yOf(96)}" r="5" fill="none" stroke="#de5d43" stroke-width="1.5"><animate attributeName="r" values="4;11;4" dur="1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.1;1" dur="1.3s" repeatCount="indefinite"/></circle>`
-        : `<text x="${padX + 2}" y="${medY - 6}" fill="#7fd1a6" font-family="JetBrains Mono" font-size="8.5">median = 0 (empty days dominate)</text>`}
-      <text x="${w - padX - 88}" y="${yOf(98) - 4}" fill="${mode === "active" ? "#de5d43" : "#e9a04c"}" font-family="JetBrains Mono" font-size="8.5">${mode === "active" ? "FLAGGED: STEP" : "MISSED JUMP"}</text>`;
-
-    const led = $("#anom-led");
-    led.textContent = mode === "active" ? "STEP DETECTED" : "BLIND · NO ALERT";
-    led.className = `status-pill ${mode === "active" ? "status-pill--vermilion" : "status-pill--sage"}`;
-    $("#anom-note").textContent = mode === "active"
-      ? "Scoring active days only lifted the median off zero so the real Glue step jump triggered cleanly (relative units shown)."
-      : "Zero-billing days dragged the rolling median to 0, leaving sparse services invisible to the detector.";
-  }
-  document.querySelectorAll("[data-anom]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-anom]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      renderAnom(btn.dataset.anom);
-    })
-  );
-  renderAnom("active");
-
-  /* ---------- 5-Step Pre-AI Debug Loop ---------- */
-  let curDetent = 0;
-  function renderDetent() {
-    $("#detent-tabs").innerHTML = D.debugLoop.map((d, i) => `<button type="button" class="detent-tab" role="tab" aria-selected="${i === curDetent}" data-det="${i}"><span>STEP ${esc(d.step)}</span><b>${esc(d.key)}</b></button>`).join("");
-    const active = D.debugLoop[curDetent];
-    $("#detent-body").innerHTML = `<p>${esc(active.detail)}</p><div class="detent-example"><b>REAL EXAMPLE</b>${esc(active.example)}</div>`;
-  }
-  $("#detent-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-det]"); if (!b) return; curDetent = Number(b.dataset.det); renderDetent(); });
-  renderDetent();
-
-  /* ---------- Rest ---------- */
-  $("#exp-list").innerHTML = D.experience.map((j) => `<article class="chassis exp-item"><div><p class="exp-org">${esc(j.org)}</p><p class="mono muted tiny">${esc(j.period)}</p><p class="mono muted tiny">${esc(j.place)}</p></div><div><h3>${esc(j.role)}</h3><p>${esc(j.summary)}</p><ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul><div class="tags">${j.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</div><p class="micro mono" style="margin-top:10px">${esc(j.officialTitle)} · ${esc(j.caveat)}</p></div></article>`).join("");
-  $("#side-projects").innerHTML = D.sideProjects.map((p) => `<a class="side-row" href="${esc(p.url)}" target="_blank" rel="noopener"><h4><span>${esc(p.title)}</span><span class="mono amber" style="font-size:0.68rem">${esc(p.year)} ↗</span></h4><p>${esc(p.summary)}</p><div class="tags">${p.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</div></a>`).join("");
-  $("#toolkit").innerHTML = D.toolkit.map((g) => `<div class="kit-row"><b>${esc(g.group)}</b><span>${g.items.map(esc).join(" · ")}</span></div>`).join("");
-  const fmtDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-  $("#articles").innerHTML = D.articles.map((a) => `<button type="button" class="chassis art" data-read="${esc(a.id)}"><span class="art__meta">${esc(a.platform)} · ${fmtDate(a.date)} · ${a.read} min</span><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><span class="art__cta">Read report →</span></button>`).join("");
-  $("#ways").innerHTML = D.ways.map((w) => `<div class="way-chip"><span>${esc(w.num)}</span><h4>${esc(w.title)}</h4><p>${esc(w.proof)}</p></div>`).join("");
-  $("#community").innerHTML = `<p class="eyebrow mono">${esc(D.community.eventTitle)}</p><h3>${esc(D.community.headline)}</h3>${D.community.copy.map((p) => `<p>${esc(p)}</p>`).join("")}<p><a href="${esc(D.community.eventLink)}" target="_blank" rel="noopener">Event photos ↗</a> &nbsp;·&nbsp; <a href="${esc(D.community.club.link)}" target="_blank" rel="noopener">Skillverse demo day ↗</a></p>`;
-
-  const toast = $("#toast"); let toastTimer = 0;
-  function copyEmail() { navigator.clipboard?.writeText(D.person.email).catch(() => {}); toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (toast.hidden = true), 1900); }
-  $("#copy-email-hero").addEventListener("click", copyEmail);
-
-  const readEl = $("#read"), readBg = $("#read-bg");
-  const closeRead = () => { readEl.hidden = true; readBg.hidden = true; document.body.style.overflow = ""; };
-  $("#articles").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-read]"); if (!b) return;
-    const a = D.articles.find((x) => x.id === b.dataset.read); if (!a) return;
-    $("#read-meta").textContent = `${a.platform} · ${fmtDate(a.date)} · ${a.read} min`;
-    $("#read-ext").href = a.url; $("#read-title").textContent = a.title;
-    $("#read-text").innerHTML = a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
-    readEl.hidden = false; readBg.hidden = false; document.body.style.overflow = "hidden"; $("#read-close").focus();
-  });
-  $("#read-close").addEventListener("click", closeRead); readBg.addEventListener("click", closeRead);
-
-  const cmd = $("#cmd"), cmdBg = $("#cmd-bg"), cmdInput = $("#cmd-input"), cmdList = $("#cmd-list");
-  const ACTIONS = [
-    { label: "Jump to Exhibits (01–04)", hint: "#exhibits", run: () => (location.hash = "#exhibits") },
-    { label: "Jump to 5-Step Debug Loop", hint: "#loop", run: () => (location.hash = "#loop") },
-    { label: "Jump to Career Record", hint: "#experience", run: () => (location.hash = "#experience") },
-    { label: "Jump to Writing", hint: "#writing", run: () => (location.hash = "#writing") },
-    { label: "Copy email address", hint: D.person.email, run: copyEmail },
-    { label: "Open GitHub profile", hint: "external", run: () => window.open(D.person.github, "_blank", "noopener") },
-    { label: "Open LinkedIn profile", hint: "external", run: () => window.open(D.person.linkedin, "_blank", "noopener") },
-    { label: "Back to All 9 Concepts Gallery", hint: "index", run: () => (location.href = "../index.html") },
+  let vaultOpen = false;
+  const SHOTS = [
+    {
+      label: "I'm Hemanth. Keep your eye on the box in the middle.",
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = "#0e1520"; x.fillRect(0, 0, w, h);
+        // Hyderabad twilight skyline silhouette
+        x.fillStyle = "#090e16";
+        for (let i = 0; i < 26; i++) { const bw = w / 24, bh = h * (0.12 + 0.24 * rn(i + 4)); x.fillRect(i * bw, h - bh, bw - 3, bh); }
+        // glowing screen box
+        x.fillStyle = "#192638"; x.fillRect(cx - s, cy - s, s * 2, s * 2);
+        x.strokeStyle = "#f2da55"; x.lineWidth = 4; x.strokeRect(cx - s, cy - s, s * 2, s * 2);
+        for (let r = 0; r < 6; r++) {
+          x.fillStyle = r === 2 ? "#f2da55" : "#6fc0d8";
+          const lw = (0.35 + 0.45 * rn(r + 1)) * s * 1.6;
+          x.fillRect(cx - s * 0.8, cy - s * 0.72 + r * s * 0.24, lw, s * 0.08);
+        }
+        if (Math.floor(t * 2) % 2 === 0) { x.fillStyle = "#f2da55"; x.fillRect(cx - s * 0.8, cy + s * 0.62, s * 0.14, s * 0.12); }
+      },
+    },
+    {
+      label: "860 GB raw. 7.2B rows stacked inside one partition.",
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = "#14181f"; x.fillRect(0, 0, w, h);
+        // stacked warehouse floor grid
+        x.strokeStyle = "rgba(130,175,205,0.12)"; x.lineWidth = 2;
+        for (let i = -8; i <= 8; i++) { x.beginPath(); x.moveTo(cx + i * s * 0.8, h * 0.78); x.lineTo(cx + i * s * 1.9, h); x.stroke(); }
+        x.fillStyle = "#1f2a38"; x.fillRect(cx - s, cy - s, s * 2, s * 2);
+        // dense parquet slices
+        for (let r = 0; r < 9; r++) {
+          const hot = r === 4;
+          x.fillStyle = hot ? "#e0643a" : r % 2 ? "#2d4c68" : "#3a6080";
+          const wobble = hot ? Math.sin(t * 5) * 4 : 0;
+          x.fillRect(cx - s * 0.88 + wobble, cy - s * 0.88 + r * s * 0.195, s * 1.76, s * 0.15);
+        }
+        x.strokeStyle = "#f2da55"; x.lineWidth = 4; x.strokeRect(cx - s, cy - s, s * 2, s * 2);
+      },
+    },
+    {
+      label: "Tiny 10 KB files finished in 2 seconds. S3 screamed 503.",
+      draw(x, w, h, cx, cy, s, t) {
+        const shake = Math.sin(t * 36) * 5;
+        x.fillStyle = "#241211"; x.fillRect(0, 0, w, h);
+        // red warning glow
+        const rg = x.createRadialGradient(cx, cy, s * 0.2, cx, cy, s * 3.2);
+        rg.addColorStop(0, "rgba(224,84,58,0.45)"); rg.addColorStop(1, "rgba(224,84,58,0)");
+        x.fillStyle = rg; x.fillRect(0, 0, w, h);
+        // flying confetti tiny files!
+        for (let i = 0; i < 42; i++) {
+          const u = ((t * 0.7 + rn(i)) % 1);
+          const ang = (rn(i + 2) - 0.5) * Math.PI * 1.8;
+          const fx = cx + Math.cos(ang) * (s + u * w * 0.42);
+          const fy = cy + Math.sin(ang) * (s + u * h * 0.52);
+          x.save(); x.translate(fx, fy); x.rotate(t * 6 + i);
+          x.fillStyle = i % 3 === 0 ? "#f2da55" : "#f0eee6";
+          x.fillRect(-10, -6, 20, 12); x.restore();
+        }
+        x.fillStyle = "#d94630"; x.fillRect(cx - s + shake, cy - s, s * 2, s * 2);
+        x.strokeStyle = "#fff"; x.lineWidth = 5; x.strokeRect(cx - s + shake, cy - s, s * 2, s * 2);
+        x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+        x.font = `700 ${s * 0.9}px "Bebas Neue", sans-serif`;
+        x.fillText("503", cx + shake, cy + 4);
+      },
+    },
+    {
+      label: "800 DPU beat 120 DPU — 13× faster and 2.4× cheaper.",
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = "#111b19"; x.fillRect(0, 0, w, h);
+        // dual side turbines flanking the box
+        const rotor = (rx, ry, R, spd, col) => {
+          x.save(); x.translate(rx, ry); x.rotate(t * spd);
+          x.strokeStyle = col; x.lineWidth = R * 0.14;
+          for (let k = 0; k < 6; k++) { x.rotate(TAU / 6); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -R); x.stroke(); }
+          x.beginPath(); x.arc(0, 0, R, 0, TAU); x.lineWidth = R * 0.08; x.stroke();
+          x.restore();
+        };
+        rotor(cx - s * 2.2, cy, s * 0.72, 0.7, "#d95d43");
+        rotor(cx + s * 2.2, cy, s * 0.95, 5.2, "#7fd1a6");
+        x.fillStyle = "#162622"; x.fillRect(cx - s, cy - s, s * 2, s * 2);
+        x.strokeStyle = "#7fd1a6"; x.lineWidth = 4; x.strokeRect(cx - s, cy - s, s * 2, s * 2);
+        x.fillStyle = "#7fd1a6"; x.textAlign = "center"; x.textBaseline = "middle";
+        x.font = `700 ${s * 0.72}px "Bebas Neue", sans-serif`;
+        x.fillText("13×", cx, cy);
+      },
+    },
+    {
+      label: `Policy as rows — added one rule, zero deploy. <button type="button" id="flip-gate">${vaultOpen ? "Close latch" : "Flip brass latch"}</button>`,
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = vaultOpen ? "#13241d" : "#221a14"; x.fillRect(0, 0, w, h);
+        // brass vault door in the center box
+        x.fillStyle = vaultOpen ? "#2a5d48" : "#5a4228";
+        x.fillRect(cx - s, cy - s, s * 2, s * 2);
+        x.strokeStyle = vaultOpen ? "#7fd1a6" : "#e6b86a"; x.lineWidth = 6;
+        x.strokeRect(cx - s, cy - s, s * 2, s * 2);
+        // spinning wheel latch
+        x.save(); x.translate(cx, cy); x.rotate(vaultOpen ? t * 0.8 + 1.2 : Math.sin(t) * 0.04);
+        x.strokeStyle = vaultOpen ? "#a6f0cc" : "#f2da55"; x.lineWidth = s * 0.14;
+        x.beginPath(); x.arc(0, 0, s * 0.56, 0, TAU); x.stroke();
+        for (let k = 0; k < 4; k++) { x.rotate(TAU / 4); x.beginPath(); x.moveTo(-s * 0.56, 0); x.lineTo(s * 0.56, 0); x.stroke(); }
+        x.restore();
+      },
+    },
+    {
+      label: "2nd AI hire at eTeam (with partner AI team). One path, four regions.",
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = "#121b26"; x.fillRect(0, 0, w, h);
+        const names = ["US", "IN", "APAC", "EMEA"];
+        // center box splits neatly into 2x2 glowing windows
+        for (let i = 0; i < 4; i++) {
+          const ox = (i % 2 === 0 ? -1 : 1) * s * 0.52;
+          const oy = (i < 2 ? -1 : 1) * s * 0.52;
+          const pulse = 0.55 + 0.45 * Math.sin(t * 2.5 + i * 1.1);
+          x.fillStyle = `rgba(122,199,224,${0.25 + pulse * 0.4})`;
+          x.fillRect(cx + ox - s * 0.44, cy + oy - s * 0.44, s * 0.88, s * 0.88);
+          x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+          x.font = `700 ${s * 0.34}px "Bebas Neue", sans-serif`;
+          x.fillText(names[i], cx + ox, cy + oy);
+        }
+        x.strokeStyle = "#f2da55"; x.lineWidth = 4; x.strokeRect(cx - s, cy - s, s * 2, s * 2);
+      },
+    },
+    {
+      label: "Sparse services hid spikes behind zero days. Active days woke the radar.",
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = "#0a1612"; x.fillRect(0, 0, w, h);
+        x.fillStyle = "#0d1f19"; x.fillRect(cx - s, cy - s, s * 2, s * 2);
+        x.strokeStyle = "#56a882"; x.lineWidth = 2;
+        x.beginPath(); x.arc(cx, cy, s * 0.85, 0, TAU); x.stroke();
+        x.beginPath(); x.arc(cx, cy, s * 0.5, 0, TAU); x.stroke();
+        // rotating sweep arm
+        const a = t * 1.9;
+        x.fillStyle = "rgba(127,209,166,0.28)";
+        x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, s * 0.86, a - 0.55, a); x.closePath(); x.fill();
+        // glowing detected blip!
+        const bx = cx + s * 0.42, by = cy - s * 0.34;
+        x.fillStyle = "#f2da55"; x.beginPath(); x.arc(bx, by, 7 + Math.sin(t * 7) * 2.5, 0, TAU); x.fill();
+        x.strokeStyle = "#f2da55"; x.lineWidth = 4; x.strokeRect(cx - s, cy - s, s * 2, s * 2);
+      },
+    },
+    {
+      label: `Steaming chai & a crossed-out schema. I write down where I got it wrong. <button type="button" id="open-essays">Read essays</button>`,
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = "#2b211a"; x.fillRect(0, 0, w, h);
+        // open cream notebook inside the exact center box!
+        x.fillStyle = "#f0e8d6"; x.fillRect(cx - s, cy - s, s * 2, s * 2);
+        x.strokeStyle = "#8a7a62"; x.lineWidth = 2;
+        for (let k = 0; k < 5; k++) { x.beginPath(); x.moveTo(cx - s * 0.72, cy - s * 0.55 + k * s * 0.28); x.lineTo(cx + s * 0.72, cy - s * 0.55 + k * s * 0.28); x.stroke(); }
+        // big red X over the bad ER box
+        x.strokeStyle = "#c93b28"; x.lineWidth = s * 0.1;
+        x.beginPath(); x.moveTo(cx - s * 0.58, cy - s * 0.52); x.lineTo(cx + s * 0.58, cy + s * 0.52); x.moveTo(cx + s * 0.58, cy - s * 0.52); x.lineTo(cx - s * 0.58, cy + s * 0.52); x.stroke();
+        // steaming glass of chai on the right
+        const gx = cx + s * 1.9, gy = cy + s * 0.3;
+        x.fillStyle = "#b87a46"; x.fillRect(gx - 28, gy - 32, 56, 70);
+        x.strokeStyle = "#efe8da"; x.lineWidth = 3; x.strokeRect(gx - 30, gy - 54, 60, 94);
+        for (let i = 0; i < 3; i++) {
+          const u = (t * 0.35 + i / 3) % 1;
+          x.fillStyle = `rgba(255,245,230,${0.25 * (1 - u)})`;
+          x.beginPath(); x.arc(gx + Math.sin(u * 6 + i) * 14, gy - 68 - u * 70, 9 + u * 18, 0, TAU); x.fill();
+        }
+      },
+    },
+    {
+      label: `Final shot — write me: <a href="mailto:hemanthreddyannem@gmail.com">hemanthreddyannem@gmail.com</a>`,
+      draw(x, w, h, cx, cy, s, t) {
+        x.fillStyle = "#0b1420"; x.fillRect(0, 0, w, h);
+        // warm open door light beam spilling out
+        const beam = x.createRadialGradient(cx, cy, s * 0.3, cx, cy, s * 4);
+        beam.addColorStop(0, "rgba(242,218,85,0.5)"); beam.addColorStop(1, "rgba(242,218,85,0)");
+        x.fillStyle = beam; x.fillRect(0, 0, w, h);
+        x.fillStyle = "#f0be74"; x.fillRect(cx - s, cy - s, s * 2, s * 2);
+        x.strokeStyle = "#fff"; x.lineWidth = 4; x.strokeRect(cx - s, cy - s, s * 2, s * 2);
+        x.fillStyle = "#16120c"; x.beginPath(); x.arc(cx, cy - s * 0.16, s * 0.24, 0, TAU); x.fill();
+        x.fillRect(cx - s * 0.32, cy + s * 0.12, s * 0.64, s * 0.88);
+      },
+    },
   ];
-  function renderCmd(q = "") {
-    const f = q.trim().toLowerCase();
-    const hits = ACTIONS.filter((a) => (a.label + " " + a.hint).toLowerCase().includes(f));
-    cmdList.innerHTML = hits.map((a, i) => `<li><button type="button" data-act="${i}">${esc(a.label)}<span>${esc(a.hint)}</span></button></li>`).join("");
-    cmdList._hits = hits;
-  }
-  const openCmd = () => { cmd.hidden = false; cmdBg.hidden = false; cmdInput.value = ""; renderCmd(""); cmdInput.focus(); };
-  const closeCmd = () => { cmd.hidden = true; cmdBg.hidden = true; };
-  $("#cmd-open").addEventListener("click", openCmd); cmdBg.addEventListener("click", closeCmd);
-  cmdInput.addEventListener("input", (e) => renderCmd(e.target.value));
-  cmdList.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (!b) return; const act = cmdList._hits[Number(b.dataset.act)]; closeCmd(); act?.run(); });
-  addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmd.hidden ? openCmd() : closeCmd(); }
-    else if (e.key === "/" && cmd.hidden && readEl.hidden && document.activeElement.tagName !== "INPUT") { e.preventDefault(); openCmd(); }
-    else if (e.key === "Escape") { if (!cmd.hidden) closeCmd(); if (!readEl.hidden) closeRead(); }
+
+  const cv = $("#c"), ctx = cv.getContext("2d");
+  const dots = $("#dots"), sub = $("#sub"), spacer = $("#spacer");
+  spacer.innerHTML = SHOTS.map(() => "<section></section>").join("");
+  SHOTS.forEach((_, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.innerHTML = "<i></i>";
+    b.onclick = () => go(i); dots.append(b);
   });
+
+  let cur = -1, t = 0, last = 0;
+  const go = (i) => scrollTo({ top: Math.max(0, Math.min(SHOTS.length - 1, i)) * innerHeight, behavior: "instant" });
+
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
+    cv.width = Math.max(2, Math.min(1800, r.width * dpr));
+    cv.height = Math.max(2, cv.width * r.height / r.width);
+  }
+  function render(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; t += dt;
+    const p = scrollY / Math.max(1, innerHeight);
+    const i = Math.max(0, Math.min(SHOTS.length - 1, Math.floor(p + 0.5)));
+    if (i !== cur) {
+      cur = i;
+      sub.innerHTML = SHOTS[i].label;
+      [...dots.children].forEach((b, j) => (j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+      const fg = $("#flip-gate"); if (fg) fg.onclick = (e) => { e.stopPropagation(); vaultOpen = !vaultOpen; fg.textContent = vaultOpen ? "Close latch" : "Flip brass latch"; };
+      const oe = $("#open-essays"); if (oe) oe.onclick = (e) => { e.stopPropagation(); openEssay(D.articles[0].id); };
+    }
+    const w = cv.width, h = cv.height, push = 1 + (p + 0.5 - i) * 0.04;
+    ctx.setTransform(push, 0, 0, push, (w / 2) * (1 - push), (h / 2) * (1 - push));
+    SHOTS[i].draw(ctx, w, h, w / 2, h / 2, Math.min(h * 0.28, w * 0.14), t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    // film vignette + animated grain!
+    const v = ctx.createRadialGradient(w / 2, h / 2, h * 0.25, w / 2, h / 2, Math.hypot(w, h) * 0.56);
+    v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.68)");
+    ctx.fillStyle = v; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "overlay";
+    const o = Math.floor(t * 14);
+    ctx.save(); ctx.translate(-(o * 53 % 180), -(o * 29 % 180));
+    ctx.fillStyle = ctx.createPattern(NOISE, "repeat");
+    ctx.fillRect(0, 0, w + 180, h + 180);
+    ctx.restore(); ctx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(render);
+  }
+
+  $("#sticky").addEventListener("click", (e) => { if (!e.target.closest("a, button")) go(cur === SHOTS.length - 1 ? 0 : cur + 1); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+    if (e.key === "Escape") closeAll();
+  });
+
+  const scrim = $("#scrim"), ed = $("#essay-d"), rd = $("#rec-d");
+  const closeAll = () => { scrim.hidden = true; ed.hidden = true; rd.hidden = true; document.body.style.overflow = ""; };
+  const openEssay = (id) => {
+    const a = D.articles.find((x) => x.id === id); if (!a) return;
+    $("#ed-meta").textContent = `${a.platform} · ${a.date} · ${a.read} min`;
+    $("#ed-ext").href = a.url; $("#ed-title").textContent = a.title;
+    $("#ed-prose").innerHTML = a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
+    ed.hidden = false; scrim.hidden = false; document.body.style.overflow = "hidden";
+  };
+  $("#rec-open").addEventListener("click", () => { rd.hidden = false; scrim.hidden = false; document.body.style.overflow = "hidden"; });
+  $("#ed-close").addEventListener("click", closeAll); $("#rd-close").addEventListener("click", closeAll);
+  scrim.addEventListener("click", closeAll);
+  $("#rd-body").innerHTML = D.experience.map((j) => `<div class="rj"><h3>${esc(j.role)} — ${esc(j.org)}</h3><div style="font-size:0.7rem;color:#9c9c94">${esc(j.period)} · ${esc(j.place)}</div><ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`).join("");
+
+  addEventListener("resize", size);
+  size();
+  requestAnimationFrame(render);
 })();
